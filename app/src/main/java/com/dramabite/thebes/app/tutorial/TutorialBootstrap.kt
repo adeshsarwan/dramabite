@@ -140,19 +140,21 @@ object TutorialBootstrap {
                 language("it", R.string.italian, R.drawable.flag_it, R.string.lang_italian_native)
                 language("zh", R.string.chinese, R.drawable.flag_cn, R.string.lang_chinese_native)
             }
-            // FIT_HEIGHT keeps the top logo on short screens. CENTER_CROP clips it.
+            // CENTER_CROP on every page so the art always fills the screen (The Arrows QA, 30 Nov).
+            // Pages 1 and 4 share the screen with a native ad, so their art keeps logo + text
+            // inside the middle square band; the crop never cuts them.
             onboarding {
                 page(
                     R.drawable.tutorial_onboarding_page_1,
                     R.string.tutorial_onb_title_1,
                     R.string.tutorial_onb_desc_1,
-                    OnboardingImageScale.FIT_HEIGHT,
+                    OnboardingImageScale.CENTER_CROP,
                 )
                 page(
                     R.drawable.tutorial_onboarding_page_2,
                     R.string.tutorial_onb_title_2,
                     R.string.tutorial_onb_desc_2,
-                    OnboardingImageScale.FIT_HEIGHT,
+                    OnboardingImageScale.CENTER_CROP,
                 )
                 page(
                     R.drawable.tutorial_onboarding_page_3,
@@ -170,7 +172,7 @@ object TutorialBootstrap {
                     R.drawable.tutorial_onboarding_page_4,
                     R.string.tutorial_onb_title_4,
                     R.string.tutorial_onb_desc_4,
-                    OnboardingImageScale.FIT_HEIGHT,
+                    OnboardingImageScale.CENTER_CROP,
                 )
             }
         }

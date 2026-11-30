@@ -16,8 +16,8 @@
           android:endX="59.74"
           android:endY="53.34"
           android:type="linear">
-        <item android:offset="0" android:color="#FFFF383C"/>
-        <item android:offset="1" android:color="#FFFF2F82"/>
+        <item android:offset="0" android:color="#FF0E9F92"/>
+        <item android:offset="1" android:color="#FF1FC7B6"/>
       </gradient>
     </aapt:attr>
   </path>
@@ -30,8 +30,8 @@
           android:endX="36.38"
           android:endY="53.34"
           android:type="linear">
-        <item android:offset="0" android:color="#FFFF383C"/>
-        <item android:offset="1" android:color="#FFFF2F82"/>
+        <item android:offset="0" android:color="#FF0E9F92"/>
+        <item android:offset="1" android:color="#FF1FC7B6"/>
       </gradient>
     </aapt:attr>
   </path>
@@ -44,8 +44,8 @@
           android:endX="46"
           android:endY="41.1"
           android:type="linear">
-        <item android:offset="0" android:color="#FFFF383C"/>
-        <item android:offset="1" android:color="#FFFF2F82"/>
+        <item android:offset="0" android:color="#FF0E9F92"/>
+        <item android:offset="1" android:color="#FF1FC7B6"/>
       </gradient>
     </aapt:attr>
   </path>
@@ -58,8 +58,8 @@
           android:endX="56"
           android:endY="36.65"
           android:type="linear">
-        <item android:offset="0" android:color="#FFFF383C"/>
-        <item android:offset="1" android:color="#FFFF2F82"/>
+        <item android:offset="0" android:color="#FF0E9F92"/>
+        <item android:offset="1" android:color="#FF1FC7B6"/>
       </gradient>
     </aapt:attr>
   </path>
@@ -72,8 +72,8 @@
           android:endX="42.88"
           android:endY="34.15"
           android:type="linear">
-        <item android:offset="0" android:color="#FFFF383C"/>
-        <item android:offset="1" android:color="#FFFF2F82"/>
+        <item android:offset="0" android:color="#FF0E9F92"/>
+        <item android:offset="1" android:color="#FF1FC7B6"/>
       </gradient>
     </aapt:attr>
   </path>
