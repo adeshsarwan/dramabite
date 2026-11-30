@@ -180,6 +180,11 @@
             </intent-filter>
         </service>
 
+        <!-- GMA and Firebase Analytics both declare this; keep the GMA config. -->
+        <property
+            android:name="android.adservices.AD_SERVICES_CONFIG"
+            android:resource="@xml/gma_ad_services_config"
+            tools:replace="android:resource" />
         <!-- AdMob App ID: Google test app for the demo. Replace with the media buyer's App ID before release. -->
         <meta-data
             android:name="com.google.android.gms.ads.APPLICATION_ID"
