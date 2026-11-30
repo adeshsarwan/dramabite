@@ -1,5 +1,5 @@
 {
-  "test_id": false,
+  "test_id": true,
   "publisher_ad_units_manage": {
     "publisher_AppOpen_Ad_Id": [
       "ca-app-pub-3940256099942544/9257395921"
@@ -174,8 +174,8 @@
   "int_watch_ad_free_video": 10,
   "int_user_free_episode": 10,
   "interstitial_ad_count": 3,
-  "interstitial_ad_show": false,
-  "after_login_ads_show": false,
+  "interstitial_ad_show": true,
+  "after_login_ads_show": true,
   "exo_player_ima_show": false,
   "exo_player_ima_ads_count": 4,
   "url_privacy_policy": "https://ignia.cc/apps/dramasip/privacy-policy",
@@ -211,17 +211,17 @@
     "weekly_membership": {
       "main_price": 129,
       "discount_price": "-",
-      "title": "₹129.00/week for the first 3 weeks, then ₹999.00/week"
+      "title": "7-day VIP pass · one-time payment, no auto-renew"
     },
     "monthly_membership": {
       "main_price": 349,
       "discount_price": "-",
-      "title": "₹349.00 per month, Save more with monthly plan"
+      "title": "30-day VIP pass · one-time payment, no auto-renew"
     },
     "yearly_membership": {
       "main_price": 1499,
       "discount_price": "-",
-      "title": "₹1,499.00 per year. Save more with yearly plan."
+      "title": "365-day VIP pass · best value, no auto-renew"
     }
   },
   "usd_premium_plan_details": {
@@ -248,17 +248,106 @@
     "weekly_membership": {
       "main_price": 9.99,
       "discount_price": "-",
-      "title": "$9.99/week for the first 3 weeks, then $9.00/week"
+      "title": "7-day VIP pass · one-time payment, no auto-renew"
     },
     "monthly_membership": {
       "main_price": 19.99,
       "discount_price": "-",
-      "title": "$19.99.00 per month, Save more with monthly plan"
+      "title": "30-day VIP pass · one-time payment, no auto-renew"
     },
     "yearly_membership": {
       "main_price": 39.99,
       "discount_price": "-",
-      "title": "$39.99.00 per year. Save more with yearly plan"
+      "title": "365-day VIP pass · best value, no auto-renew"
+    }
+  },
+  "adkit": {
+    "enabled": true,
+    "test_mode": true,
+    "cooldown_sec": 20,
+    "placements": {
+      "splash_native": {
+        "format": "native",
+        "style": "medium",
+        "ids": []
+      },
+      "splash_native_old": {
+        "format": "native",
+        "style": "medium",
+        "ids": []
+      },
+      "splash_inter": {
+        "format": "inter",
+        "ids": [],
+        "timeout_ms": 8000
+      },
+      "splash_inter_old": {
+        "format": "inter",
+        "ids": [],
+        "timeout_ms": 6000
+      },
+      "lfo1_native": {
+        "format": "native",
+        "style": "medium",
+        "ids": []
+      },
+      "lfo2_native": {
+        "format": "native",
+        "style": "medium",
+        "ids": []
+      },
+      "onb1_native": {
+        "format": "native",
+        "style": "small",
+        "ids": []
+      },
+      "onb_full_native": {
+        "format": "native",
+        "style": "full",
+        "ids": []
+      },
+      "onb4_native": {
+        "format": "native",
+        "style": "small",
+        "ids": []
+      },
+      "inter_onboard": {
+        "format": "inter",
+        "ids": [],
+        "timeout_ms": 5000
+      },
+      "app_open_resume": {
+        "format": "app_open",
+        "ids": [],
+        "interval_sec": 60
+      },
+      "home_native": {
+        "format": "native",
+        "style": "medium",
+        "ids": []
+      },
+      "home_native_small": {
+        "format": "native",
+        "style": "small",
+        "ids": []
+      },
+      "inter_general": {
+        "format": "inter",
+        "ids": []
+      },
+      "inter_reels": {
+        "format": "inter",
+        "ids": []
+      },
+      "rewarded_unlock": {
+        "format": "rewarded",
+        "ids": [],
+        "timeout_ms": 10000
+      },
+      "banner": {
+        "format": "banner",
+        "ids": []
+      }
     }
   }
 }

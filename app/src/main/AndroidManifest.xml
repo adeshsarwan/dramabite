@@ -134,24 +134,29 @@
             android:name=".activity.main.activity.HomeScreenActivity"
             android:exported="false"
             android:screenOrientation="portrait" />
-        <!-- Host splash kept; SDK SplashActivity is LAUNCHER and forwards to SdkSplashActivity. -->
+        <!-- Legacy host splash (push-notification entry). Cold start goes through AppSplashActivity (AdKit). -->
         <activity
             android:name=".activity.main.activity.SplashScreenActivity"
             android:exported="false"
             android:screenOrientation="portrait"
             android:theme="@style/Theme.MyApp.Splash" />
         <activity
-            android:name=".tutorial.SdkSplashActivity"
-            android:exported="false"
+            android:name=".tutorial.AppSplashActivity"
+            android:exported="true"
             android:screenOrientation="portrait"
-            android:theme="@style/Theme.MyApp.TutorialDark" />
+            android:theme="@style/Theme.MyApp.TutorialDark">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
         <activity
-            android:name=".tutorial.SdkLanguageActivity"
+            android:name=".tutorial.AppLanguageActivity"
             android:exported="false"
             android:screenOrientation="portrait"
             android:theme="@style/Theme.MyApp.TutorialLanguage" />
         <activity
-            android:name=".tutorial.SdkOnboardingActivity"
+            android:name=".tutorial.AppOnboardingActivity"
             android:exported="false"
             android:screenOrientation="portrait"
             android:theme="@style/Theme.MyApp.TutorialDark" />
@@ -175,9 +180,10 @@
             </intent-filter>
         </service>
 
+        <!-- AdMob App ID: Google test app for the demo. Replace with the media buyer's App ID before release. -->
         <meta-data
             android:name="com.google.android.gms.ads.APPLICATION_ID"
-            android:value="ca-app-pub-2256714742649688~9210431051" />
+            android:value="ca-app-pub-3940256099942544~3347511713" />
         <meta-data
             android:name="com.facebook.sdk.ApplicationId"
             android:value="@string/facebook_app_id" />

@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name" translatable="false">DramaSip</string>
+    <string name="app_name" translatable="false">DramaSnack</string>
     <!-- Placeholder until Firebase Web client OAuth is added; then replace with console value or re-download google-services.json -->
     <string name="default_web_client_id" translatable="false">811079023205-re5jna7qlrufmiiiirp57u60r8e5mljs.apps.googleusercontent.com</string>
     <string name="tyebsnbdanadjakjjdajjaoaduioskmdjk" translatable="false">VkX19zR+sx3QLUR7MqARhwvUXa68NPDAP7Ivc=</string>
@@ -100,7 +100,7 @@
     <string name="for_you_page">For You Page</string>
     <string name="swipe_up_to_change_episode_drama">Swipe up to change episode / drama</string>
     <string name="homepage_features">Homepage Features</string>
-    <string name="explore_everything_snap_drama_has_to_offer">Explore everything DramaSip has to offer.</string>
+    <string name="explore_everything_snap_drama_has_to_offer">Explore everything DramaSnack has to offer.</string>
     <string name="find_dramas_by_genre">Find dramas by genre</string>
     <string name="find_your_favorite_dramas">Find your favorite dramas</string>
     <string name="trending">Trending</string>

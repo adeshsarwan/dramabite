@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Resources that used to come from The Arrows AdSdk; still used by the legacy native layouts. -->
+<resources>
+    <color name="ads_colorPrimary">#8E5CF7</color>
+    <color name="ads_colorWhite">#FFFFFF</color>
+</resources>

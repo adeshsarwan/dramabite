@@ -4,6 +4,8 @@ import android.content.Context
 import android.content.pm.PackageManager
 import android.util.Log
 import com.google.android.gms.tasks.Tasks
+import com.thebes.adkit.AdKit
+import com.thebes.adkit.core.AdKeys
 import com.google.firebase.analytics.FirebaseAnalytics
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig
 import com.google.firebase.remoteconfig.FirebaseRemoteConfigSettings
@@ -19,8 +21,7 @@ import java.util.concurrent.TimeUnit
 
 /**
  * Host Firebase Remote Config for API URLs + host-page ad unit IDs.
- * SDK Splash skips [com.dramabite.thebes.app.activity.main.base.BaseActivity], so this
- * must run in [SdkSplashActivity.onSplashWork] or LanguagePreference / onboarding ads stay empty.
+ * Runs from [AppSplashActivity.onLoadConfig] before consent and the first ad request.
  */
 object HostRemoteConfig {
 
@@ -181,6 +182,21 @@ object HostRemoteConfig {
             ControlPreference.set_RewardList_Ids_List(
                 stringList(publisher, ControlPreference.PUBLISHER_REWARD_AD_ID, required = true)
             )
+
+            // AdKit: the "adkit" section drives every placement. Post-login managers still read
+            // ControlPreference lists, so feed them from the same placements (disabled = empty).
+            root.optJSONObject("adkit")?.let { adkit ->
+                AdKit.applyRemoteConfig(adkit)
+                fun ids(key: String): ArrayList<String> =
+                    if (AdKit.placement(key)?.enabled == false || !AdKit.adsEnabled) ArrayList()
+                    else ArrayList(AdKit.ids(key))
+                ControlPreference.set_InterList_Ids_List(ids(AdKeys.INTER_GENERAL))
+                ControlPreference.set_RewardList_Ids_List(ids(AdKeys.REWARDED_UNLOCK))
+                ControlPreference.set_NativeList_Ids_List(ids(AdKeys.HOME_NATIVE))
+                ControlPreference.set_BannerList_Ids_List(ids(AdKeys.BANNER))
+                ControlPreference.set_AppOpenList_Ids_List(ids(AdKeys.APP_OPEN_RESUME))
+                ControlPreference.set_HomeNativeCol_Ids_List(ids(AdKeys.HOME_NATIVE_SMALL))
+            }
 
             ControlPreference.setWatchAdFreeVideo(root.getInt("int_watch_ad_free_video"))
             ControlPreference.setUserFreeEpisodes(root.getInt("int_user_free_episode"))

@@ -328,7 +328,7 @@
         android:orientation="horizontal"
         android:visibility="gone">
 
-            <com.ads.feature.nativead.collapsible.CollapsibleNativeAdView
+            <FrameLayout
                 android:id="@+id/homeCollapsibleNative"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content" />

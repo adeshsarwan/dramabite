@@ -26,7 +26,6 @@ import com.google.android.gms.ads.nativead.NativeAdView;
 import com.google.firebase.analytics.FirebaseAnalytics;
 import com.dramabite.thebes.app.R;
 import com.dramabite.thebes.app.applicationPreference.ControlPreference;
-import com.dramabite.thebes.app.tutorial.DramaBiteAdUnits;
 
 import java.util.List;
 
@@ -116,7 +115,7 @@ public class NativeAdsManege {
             }
             return;
         }
-        String unit = DramaBiteAdUnits.AD_401_HOME_A_NATIVE_COL;
+        String unit = null;
         List<String> remote = ControlPreference.get_HomeNativeCol_Ids_List();
         if (remote != null) {
             for (String id : remote) {
@@ -125,6 +124,11 @@ public class NativeAdsManege {
                     break;
                 }
             }
+        }
+        if (unit == null) {
+            if (shimmerFrameLayout != null) shimmerFrameLayout.setVisibility(View.GONE);
+            if (linearLayout != null) linearLayout.setVisibility(View.GONE);
+            return;
         }
         loadNativeUnit(context, linearLayout, shimmerFrameLayout, "small", unit, false);
     }

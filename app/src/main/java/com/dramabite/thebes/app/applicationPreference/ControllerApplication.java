@@ -6,7 +6,7 @@ import android.content.Context;
 import androidx.appcompat.app.AppCompatDelegate;
 import androidx.core.os.LocaleListCompat;
 
-import com.dramabite.thebes.app.tutorial.TutorialBootstrap;
+import com.dramabite.thebes.app.tutorial.AdKitBootstrap;
 
 public class ControllerApplication extends Application {
 
@@ -35,8 +35,8 @@ public class ControllerApplication extends Application {
             AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(savedLanguage));
         }
 
-        // AdSdk → TutorialSdk (UMP / MobileAds owned by ads stack on SDK Splash when used)
-        TutorialBootstrap.INSTANCE.init(this);
+        // In-house ads SDK (AdKit): placements, consent and the first-open flow
+        AdKitBootstrap.init(this);
     }
 
 

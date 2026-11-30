@@ -29,28 +29,9 @@ dependencyResolutionManagement {
         mavenCentral()
         maven { url 'https://jitpack.io' }
 
-        // Mediation adapters required by AdsSdk (transitive via tutorial)
-        maven { url 'https://artifact.bytedance.com/repository/pangle/' }
-        maven { url 'https://dl-maven-android.mintegral.com/repository/mbridge_android_sdk_oversea' }
-
-        maven {
-            name = "FirstOpenTutorial"
-            url = uri("https://maven.pkg.github.com/The-Arrows-JSC/FirstOpenTutorial")
-            credentials {
-                username = gprUser
-                password = gprToken
-            }
-        }
-        maven {
-            name = "AdsSdk"
-            url = uri("https://maven.pkg.github.com/The-Arrows-JSC/AdsSdk")
-            credentials {
-                username = gprUser
-                password = gprToken
-            }
-        }
     }
 }
 
-rootProject.name = "DramaSip"
+rootProject.name = "DramaSnack"
+include ':adkit'
 include ':app'

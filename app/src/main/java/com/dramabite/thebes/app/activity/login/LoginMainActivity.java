@@ -36,7 +36,7 @@ import com.dramabite.thebes.app.ads.adsMenu.OnBoard.OnBoard4TwoNativeAdView;
 import com.dramabite.thebes.app.applicationPreference.ControlPreference;
 import com.dramabite.thebes.app.utils.coins.CoinsManager;
 import com.dramabite.thebes.app.databinding.ActivityLoginMainBinding;
-import com.tutorial.TutorialSdk;
+import com.thebes.adkit.AdKit;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -253,16 +253,8 @@ public class LoginMainActivity extends BaseOtherActivity {
         }
         // Full first-open done (login or skip) — only now mark SDK onboarded → future Splash → Home.
         ControlPreference.setLoginScreen(true);
-        if (TutorialSdk.INSTANCE.isInitialized()) {
-            TutorialSdk.INSTANCE.getPrefs().setOnboarded(true);
-            TutorialSdk.INSTANCE.getNavigator().goHome(this);
-            return;
-        }
-        Intent intent = new Intent(LoginMainActivity.this, HomeScreenActivity.class);
-        // Clear splash/onboarding/login stack so Back from Home cannot return there
-        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-        startActivity(intent);
-        finish();
+        // Clears splash/onboarding/login so Back from Home cannot return there.
+        AdKit.INSTANCE.getFlow().goHome(this);
     }
 
     private void startGoogleSignInTimeout() {

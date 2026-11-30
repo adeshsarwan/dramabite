@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="adkit_ad_badge">Ad</string>
+    <string name="adkit_language_title">Choose language</string>
+    <string name="adkit_language_hint">Select a language to continue</string>
+    <string name="adkit_next">Next</string>
+    <string name="adkit_get_started">Get started</string>
+    <string name="adkit_done">Done</string>
+    <string name="adkit_ad_loading">Ad loading…</string>
+    <string name="adkit_swipe_continue">Swipe or tap Next to continue</string>
+</resources>

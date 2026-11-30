@@ -5,6 +5,8 @@ import static android.text.Selection.setSelection;
 import android.content.Intent;
 import android.graphics.Typeface;
 import android.os.Bundle;
+import com.thebes.adkit.AdKit;
+import com.thebes.adkit.core.AdKeys;
 
 import androidx.core.content.ContextCompat;
 import androidx.core.content.res.ResourcesCompat;
@@ -24,16 +26,11 @@ import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import com.ads.feature.nativead.collapsible.CollapsibleNativeAdView;
-import com.ads.feature.nativead.collapsible.NativeAdCollapsibleConfig;
-import com.ads.feature.nativead.collapsible.NativeAdCollapsibleLoader;
-import com.ads.feature.nativead.params.NativeAdParam;
 import com.dramabite.thebes.app.R;
 import com.dramabite.thebes.app.activity.premium.PremiumMemberActivity;
 import com.dramabite.thebes.app.activity.search.SearchSeriesActivity;
 import com.dramabite.thebes.app.applicationPreference.ControlPreference;
 import com.dramabite.thebes.app.databinding.FragmentHomeBinding;
-import com.dramabite.thebes.app.tutorial.DramaBiteAdUnits;
 
 import java.util.List;
 import com.dramabite.thebes.app.activity.main.fragment.adapter.CategoryDraftAdapter;
@@ -41,7 +38,6 @@ import com.dramabite.thebes.app.activity.main.fragment.adapter.CategoryDraftAdap
 public class HomeFragment extends Fragment {
 
     FragmentHomeBinding binding;
-    private NativeAdCollapsibleLoader homeCollapsibleLoader;
 
     private String[] suggestions;
 
@@ -126,8 +122,7 @@ public class HomeFragment extends Fragment {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
-        // SDK collapsible native. Other post-login ads stay off while
-        // after_login_ads_show is false. Premium still hides this slot.
+        // Home bottom native (AdKit). Premium hides this slot.
         if (com.dramabite.thebes.app.ads.PremiumPlanManager.isPremiumActive(requireContext())) {
             collapseHomeBottomAdSlot();
         } else {
@@ -138,44 +133,16 @@ public class HomeFragment extends Fragment {
 
     @Override
     public void onDestroyView() {
-        if (homeCollapsibleLoader != null) {
-            homeCollapsibleLoader.cancel();
-            homeCollapsibleLoader = null;
-        }
         super.onDestroyView();
         binding = null;
     }
 
-    /** Bottom collapsible native, same widget as the tutorial sample Home. */
+    /** Bottom native on Home — AdKit placement "home_native_small" (hidden when no fill / premium). */
     private void loadHomeCollapsibleNative() {
-        CollapsibleNativeAdView adView = binding.homeCollapsibleNative;
-        String unit = DramaBiteAdUnits.AD_401_HOME_A_NATIVE_COL;
-        List<String> remote = ControlPreference.get_HomeNativeCol_Ids_List();
-        if (remote != null) {
-            for (String id : remote) {
-                if (id != null && !id.trim().isEmpty()) {
-                    unit = id.trim();
-                    break;
-                }
-            }
-        }
-        // Dark layouts synced with app background (#10083A)
-        NativeAdCollapsibleConfig config = new NativeAdCollapsibleConfig(
-                unit,
-                true,
-                true,
-                R.layout.my_native_collapsed,
-                R.layout.my_native_expanded,
-                NativeAdCollapsibleConfig.Gravity.Bottom
-        );
-        config.setExpandOnLoaded(true);
-        homeCollapsibleLoader = new NativeAdCollapsibleLoader(
-                requireActivity(),
-                getViewLifecycleOwner(),
-                config
-        );
-        homeCollapsibleLoader.setCollapsibleAdView(adView);
-        homeCollapsibleLoader.requestAds(NativeAdParam.Request.create());
+        AdKit.showNative(requireActivity(), AdKeys.HOME_NATIVE_SMALL, binding.homeCollapsibleNative, shown -> {
+            if (!shown && binding != null) collapseHomeBottomAdSlot();
+            return kotlin.Unit.INSTANCE;
+        });
     }
     private void startSuggestionAnimation() {
         handler.postDelayed(new Runnable() {
