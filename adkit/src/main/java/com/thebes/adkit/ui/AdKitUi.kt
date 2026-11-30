@@ -81,10 +81,9 @@ fun NativeAdSlot(adKey: String, modifier: Modifier = Modifier, onResult: (Boolea
     key(adKey) {
         // 0 = loading, 1 = shown, 2 = no ad
         var state by remember { mutableIntStateOf(0) }
-        if (state == 2) return@key
         val boxModifier = if (style == NativeStyle.FULL) modifier.fillMaxSize()
         else modifier.fillMaxWidth().heightIn(min = if (state == 0) reservedHeight(style) else 0.dp)
-        Box(boxModifier, contentAlignment = Alignment.Center) {
+        if (state != 2) Box(boxModifier, contentAlignment = Alignment.Center) {
             if (state == 0) {
                 Box(
                     Modifier
