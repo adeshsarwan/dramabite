@@ -5,5 +5,5 @@
     <corners android:radius="@dimen/_5sdp"/>
 
 
-<gradient android:startColor="#FF2F82" android:endColor="#FF383C" /> />
+<gradient android:startColor="#B48CFF" android:endColor="#8E5CF7" /> />
 </shape>

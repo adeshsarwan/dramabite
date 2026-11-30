@@ -42,13 +42,13 @@
 <!--        android:layout_marginRight="@dimen/_6sdp"-->
 <!--        android:background="@android:color/transparent"-->
 <!--        app:tabIndicator="@drawable/tab_indicator_height"-->
-<!--        app:tabIndicatorColor="#FF3D6A"-->
+<!--        app:tabIndicatorColor="#B48CFF"-->
 <!--        app:tabIndicatorFullWidth="false"-->
 <!--        app:tabTextAppearance="@style/CustomTabText"-->
 <!--        app:tabIndicatorGravity="bottom"-->
 <!--        app:tabMode="scrollable"-->
 <!--        app:tabPadding="@dimen/_1sdp"-->
 <!--        app:tabRippleColor="@android:color/transparent"-->
-<!--        app:tabSelectedTextColor="#FF3D6A"-->
+<!--        app:tabSelectedTextColor="#B48CFF"-->
 <!--        app:tabTextColor="#AAAAAA" />-->
 

@@ -306,7 +306,6 @@ abstract class BaseActivity : AppCompatActivity() {
         )
 
         if (isNewUser) {
-            SplashInterMange.preload(this, ControlPreference.get_SplashInter_Ids_List())
             LanguageNativeAdFirst.loadAdmobBigNativeAd(
                 this,
                 ControlPreference.get_LanguageNative_Ids_List(),
@@ -323,7 +322,6 @@ abstract class BaseActivity : AppCompatActivity() {
                 null
             )
         } else {
-            SplashInterMange.preload(this, ControlPreference.get_SplashInterOld_Ids_List())
         }
 
         fetchIpDetails(this) {
@@ -789,46 +787,16 @@ abstract class BaseActivity : AppCompatActivity() {
         }
     }
 
+    /**
+     * Legacy host splash is only reached when a push notification opens the app. The tutorial
+     * SDK already covers launch ads (new / old / welcome back), so no App Open or splash
+     * interstitial here (agreed with The Arrows, 30 Nov).
+     */
     private fun showAppOpenAd() {
         if (hasNavigatedFromSplash) {
             return
         }
-        if (ControlPreference.get_Splash_ads_show_type().equals("AppOpen", ignoreCase = true)) {
-            AppOpenBackGroundAd.appOpenCall(
-                this,
-                ControlPreference.get_AppOpenList_Ids_List(),
-                object : AppOpenBackGroundAd.OnCompleteAds {
-                    override fun onCompleteAds(isShown: Boolean) {
-                        preloadAfterSplashFullscreen()
-                        navigateAfterSplashAd()
-                    }
-                })
-        } else {
-            if (ControlPreference.get_in_splash_first_time()) {
-                // NEW USER display priority (fallback): inter-spl-1 → inter-spl-2
-                SplashInterMange.appOpenCall(
-                    this,
-                    ControlPreference.get_SplashInter_Ids_List(),
-                    object : SplashInterMange.OnCompleteAds {
-                        override fun onCompleteAds(shown: Boolean) {
-                            // After interstitial closes → preload native-lfo1-2
-                            preloadAfterSplashFullscreen()
-                            navigateAfterSplashAd()
-                        }
-                    })
-            } else {
-                // OLD USER display priority (fallback): inter-spl-1-o → inter-spl-2-o
-                SplashInterMange.appOpenCall(
-                    this,
-                    ControlPreference.get_SplashInterOld_Ids_List(),
-                    object : SplashInterMange.OnCompleteAds {
-                        override fun onCompleteAds(shown: Boolean) {
-                            preloadAfterSplashFullscreen()
-                            navigateAfterSplashAd()
-                        }
-                    })
-            }
-        }
+        navigateAfterSplashAd()
     }
 
     /** After splash interstitial/AppOpen — preload native-lfo1-2 (Language Success) */
