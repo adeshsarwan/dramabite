@@ -1,7 +1,7 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <!-- Base application theme. -->
     <style name="Base.Theme.ShortDramaReels" parent="Theme.Material3.DayNight.NoActionBar">
-        <item name="android:statusBarColor">#240B12</item>
+        <item name="android:statusBarColor">#10083A</item>
         <item name="colorAccent">#00000000</item>
 
         <!-- Customize your light theme here. -->
@@ -9,7 +9,7 @@
     </style>
     <style name="AppTheme" parent="Theme.AppCompat.Light.NoActionBar">
         <item name="android:windowDrawsSystemBarBackgrounds">true</item>
-        <item name="android:statusBarColor">#240B12</item>
+        <item name="android:statusBarColor">#10083A</item>
         <item name="colorAccent">#00000000</item>
         <!-- STATUS BAR -->
 

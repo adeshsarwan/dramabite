@@ -10,6 +10,8 @@ import com.dramabite.thebes.app.BuildConfig
 import com.dramabite.thebes.app.R
 import com.dramabite.thebes.app.activity.main.activity.HomeScreenActivity
 import com.dramabite.thebes.app.applicationPreference.ControlPreference
+import com.google.firebase.remoteconfig.FirebaseRemoteConfig
+import org.json.JSONObject
 import com.tutorial.kite.KiteImageScale
 import com.tutorial.kite.KiteTutorial
 
@@ -28,6 +30,7 @@ object TutorialBootstrap {
 
     fun init(app: Application) {
         initAdsSdk(app)
+        setKiteRemoteDefaults(app)
         initKite(app)
     }
 
@@ -41,6 +44,26 @@ object TutorialBootstrap {
             }
         }
         AdSdk.getInstance().init(app, adConfig)
+    }
+
+    /**
+     * Kite reads its ad switches (tut_spl_inter, tut_wcb_inter, tut_policy, ...) from Firebase
+     * Remote Config. Until those keys are published in the Firebase project, ship the ad-script
+     * values (assets/kite_rc_defaults.json) as in-app defaults so every slot is on. Published
+     * Remote Config values still override these.
+     */
+    private fun setKiteRemoteDefaults(app: Application) {
+        try {
+            val root = JSONObject(app.assets.open("kite_rc_defaults.json").bufferedReader().use { it.readText() })
+            val defaults = HashMap<String, Any>()
+            for (key in root.keys()) {
+                defaults[key] = root.get(key).toString()
+            }
+            FirebaseRemoteConfig.getInstance().setDefaultsAsync(defaults)
+            Log.i(TAG, "kite RC defaults set: ${defaults.size} keys")
+        } catch (e: Exception) {
+            Log.w(TAG, "kite RC defaults not set", e)
+        }
     }
 
     private fun initKite(app: Application) {

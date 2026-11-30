@@ -262,5 +262,6 @@
     }
   },
   "time_show_inter_home": 10,
+  "home_bottom_ad": "auto",
   "show_401_home_a_inter": true
 }

@@ -25,6 +25,11 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import com.ads.feature.nativead.collapsible.CollapsibleNativeAdView;
+import com.google.ads.mediation.admob.AdMobAdapter;
+import com.google.android.gms.ads.AdRequest;
+import com.google.android.gms.ads.AdSize;
+import com.google.android.gms.ads.AdView;
+import android.os.Looper;
 import com.ads.feature.nativead.collapsible.NativeAdCollapsibleConfig;
 import com.ads.feature.nativead.collapsible.NativeAdCollapsibleLoader;
 import com.ads.feature.nativead.params.NativeAdParam;
@@ -42,6 +47,9 @@ public class HomeFragment extends Fragment {
 
     FragmentHomeBinding binding;
     private NativeAdCollapsibleLoader homeCollapsibleLoader;
+    private AdView homeCollapsibleBanner;
+    private final Handler homeAdHandler = new Handler(Looper.getMainLooper());
+    private static final long HOME_NATIVE_FALLBACK_MS = 8000L;
 
     private String[] suggestions;
 
@@ -132,18 +140,71 @@ public class HomeFragment extends Fragment {
             collapseHomeBottomAdSlot();
         } else {
             binding.SmallNative.setVisibility(View.VISIBLE);
-            loadHomeCollapsibleNative();
+            String mode = ControlPreference.getHomeBottomAd();
+            if ("banner".equalsIgnoreCase(mode)) {
+                loadHomeCollapsibleBanner();
+            } else {
+                loadHomeCollapsibleNative();
+                if (!"native".equalsIgnoreCase(mode)) {
+                    // auto: if no collapsible native shows, use 401_home_a_banner_col instead
+                    homeAdHandler.postDelayed(() -> {
+                        if (binding == null || !isAdded()) return;
+                        View nativeView = binding.homeCollapsibleNative;
+                        if (nativeView.getHeight() == 0 || nativeView.getVisibility() != View.VISIBLE) {
+                            loadHomeCollapsibleBanner();
+                        }
+                    }, HOME_NATIVE_FALLBACK_MS);
+                }
+            }
         }
     }
 
     @Override
     public void onDestroyView() {
+        homeAdHandler.removeCallbacksAndMessages(null);
+        if (homeCollapsibleBanner != null) {
+            homeCollapsibleBanner.destroy();
+            homeCollapsibleBanner = null;
+        }
         if (homeCollapsibleLoader != null) {
             homeCollapsibleLoader.cancel();
             homeCollapsibleLoader = null;
         }
         super.onDestroyView();
         binding = null;
+    }
+
+    /** Bottom collapsible banner (ad script 401_home_a_banner_col), AdMob collapsible format. */
+    private void loadHomeCollapsibleBanner() {
+        if (binding == null || homeCollapsibleBanner != null) return;
+        String unit = DramaBiteAdUnits.AD_401_HOME_A_BANNER_COL;
+        List<String> remote = ControlPreference.get_BannerList_Ids_List();
+        if (remote != null) {
+            for (String id : remote) {
+                if (id != null && !id.trim().isEmpty()) {
+                    unit = id.trim();
+                    break;
+                }
+            }
+        }
+        if (homeCollapsibleLoader != null) {
+            homeCollapsibleLoader.cancel();
+            homeCollapsibleLoader = null;
+        }
+        binding.homeCollapsibleNative.setVisibility(View.GONE);
+        binding.SmallNative.setVisibility(View.VISIBLE);
+        AdView adView = new AdView(requireContext());
+        adView.setAdUnitId(unit);
+        int widthDp = (int) (getResources().getDisplayMetrics().widthPixels / getResources().getDisplayMetrics().density);
+        adView.setAdSize(AdSize.getCurrentOrientationAnchoredAdaptiveBannerAdSize(requireContext(), widthDp));
+        binding.SmallNative.addView(adView);
+        homeCollapsibleBanner = adView;
+        Bundle extras = new Bundle();
+        extras.putString("collapsible", "bottom");
+        AdRequest request = new AdRequest.Builder()
+                .addNetworkExtrasBundle(AdMobAdapter.class, extras)
+                .build();
+        adView.loadAd(request);
     }
 
     /** Bottom collapsible native, same widget as the tutorial sample Home. */

@@ -189,6 +189,7 @@ object HostRemoteConfig {
             ControlPreference.setInterstitialAdThreshold(root.getInt("interstitial_ad_count"))
             ControlPreference.setInterstitialShow(root.getBoolean("interstitial_ad_show"))
             ControlPreference.setAfterLoginAdsShow(root.optBoolean("after_login_ads_show", false))
+            ControlPreference.setHomeBottomAd(root.optString("home_bottom_ad", "auto"))
             ControlPreference.setVastExoPlayerUrl(root.getString("exo_player_vast_url"))
             ControlPreference.setInterBottomAdsCount(root.getInt("inter_bottom_ads_count"))
             ControlPreference.setExoplayerImaShow(root.getBoolean("exo_player_ima_show"))

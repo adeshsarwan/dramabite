@@ -4,7 +4,7 @@
         <shape>
             <stroke
                 android:width="@dimen/_1sdp"
-                android:color="#ED3756" />
+                android:color="#F05A1A" />
             <padding
                 android:left="0.5dp"
                 android:right="0.5dp"
@@ -17,7 +17,7 @@
             <gradient
                 android:angle="270"
                 android:endColor="#1A1A1A"
-                android:startColor="#421E24" />
+                android:startColor="#220E05" />
             <corners android:radius="@dimen/_10sdp" />
         </shape>
     </item>

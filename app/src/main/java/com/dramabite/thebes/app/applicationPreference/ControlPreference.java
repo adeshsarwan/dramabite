@@ -799,5 +799,14 @@ public class ControlPreference {
         String json = gson.toJson(nativeListIdsList);
         manegePrefUtils().edit().putString(RewardList, json).apply();
     }
+
+    // Home bottom ad: "auto" (collapsible native, collapsible banner if no native), "native" or "banner".
+    private static final String HOME_BOTTOM_AD = "home_bottom_ad";
+    public static void setHomeBottomAd(String value) {
+        manegePrefUtils().edit().putString(HOME_BOTTOM_AD, value == null ? "auto" : value).apply();
+    }
+    public static String getHomeBottomAd() {
+        return manegePrefUtils().getString(HOME_BOTTOM_AD, "auto");
+    }
 }
 
