@@ -22,7 +22,7 @@
                 android:id="@+id/collapsing_toolbar"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                app:contentScrim="#240B12"
+                app:contentScrim="#10083A"
                 app:layout_scrollFlags="scroll|snap|exitUntilCollapsed">
 
                 <LinearLayout

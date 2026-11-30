@@ -141,8 +141,8 @@ object TutorialBootstrap {
                 language("zh", R.string.chinese, R.drawable.flag_cn, R.string.lang_chinese_native)
             }
             // CENTER_CROP on every page so the art always fills the screen (The Arrows QA, 30 Nov).
-            // Pages 1 and 4 share the screen with a native ad, so their art keeps logo + text
-            // inside the middle square band; the crop never cuts them.
+            // The art keeps logo + text in the centre band and fills top/bottom with posters,
+            // so no crop (with or without a native ad) looks empty.
             onboarding {
                 page(
                     R.drawable.tutorial_onboarding_page_1,
