@@ -192,6 +192,8 @@ object HostRemoteConfig {
             ControlPreference.setHomeBottomAd(root.optString("home_bottom_ad", "auto"))
             ControlPreference.setVastExoPlayerUrl(root.getString("exo_player_vast_url"))
             ControlPreference.setInterBottomAdsCount(root.getInt("inter_bottom_ads_count"))
+            ControlPreference.setHomeInterEnabled(root.optBoolean("show_401_home_a_inter", true))
+            ControlPreference.setHomeInterGapSeconds(root.optInt("time_show_inter_home", 10))
             ControlPreference.setExoplayerImaShow(root.getBoolean("exo_player_ima_show"))
             ControlPreference.setExoplayerImaAfterReelsShowCount(root.getInt("exo_player_ima_ads_count"))
 

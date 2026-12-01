@@ -57,6 +57,7 @@ public class HomeScreenActivity extends BaseOtherActivity implements MyListFragm
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        GeneralAdsManager.preloadHomeInter(this);
         TutorialBootstrap.syncLanguageFromAppLocale();
         binding = ActivityHomeScreenActvityBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
@@ -364,4 +365,24 @@ public class HomeScreenActivity extends BaseOtherActivity implements MyListFragm
     }
 
 
+
+    /** Set when Home opens another in-app screen; cleared when the user comes back. */
+    private boolean openedInAppScreen = false;
+
+    @Override
+    public void startActivityForResult(android.content.Intent intent, int requestCode, Bundle options) {
+        openedInAppScreen = true;
+        super.startActivityForResult(intent, requestCode, options);
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        // 401_home_a_inter on returning to Home from another in-app screen (player, detail, ...).
+        // Coming back from the background is the tutorial SDK's Welcome Back flow, not this.
+        if (openedInAppScreen) {
+            openedInAppScreen = false;
+            GeneralAdsManager.showInterstitialAdWithCounter(this, null);
+        }
+    }
 }

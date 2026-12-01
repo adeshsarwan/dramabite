@@ -146,7 +146,10 @@ public class HomeFragment extends Fragment {
             } else {
                 loadHomeCollapsibleNative();
                 if (!"native".equalsIgnoreCase(mode)) {
-                    // auto: if no collapsible native shows, use 401_home_a_banner_col instead
+                    // auto (ad script): collapsible native first; once the user collapses it,
+                    // 401_home_a_banner_col takes its place at the bottom.
+                    watchHomeNativeCollapse();
+                    // ...and if no collapsible native shows at all, use the banner instead.
                     homeAdHandler.postDelayed(() -> {
                         if (binding == null || !isAdded()) return;
                         View nativeView = binding.homeCollapsibleNative;
@@ -172,6 +175,30 @@ public class HomeFragment extends Fragment {
         }
         super.onDestroyView();
         binding = null;
+    }
+
+    /**
+     * Detects the user collapsing the collapsible native: its height drops well below the
+     * expanded height it reached (or it gets hidden). Then the collapsible banner replaces it.
+     */
+    private void watchHomeNativeCollapse() {
+        if (binding == null) return;
+        final View nativeView = binding.homeCollapsibleNative;
+        final int expandedMinPx = (int) (140 * getResources().getDisplayMetrics().density);
+        final int[] maxHeight = {0};
+        nativeView.addOnLayoutChangeListener(new View.OnLayoutChangeListener() {
+            @Override
+            public void onLayoutChange(View v, int l, int t, int r, int b, int ol, int ot, int or, int ob) {
+                int h = b - t;
+                if (h > maxHeight[0]) maxHeight[0] = h;
+                boolean wasExpanded = maxHeight[0] >= expandedMinPx;
+                boolean collapsed = h < maxHeight[0] * 0.6f || v.getVisibility() != View.VISIBLE;
+                if (wasExpanded && collapsed) {
+                    v.removeOnLayoutChangeListener(this);
+                    homeAdHandler.post(() -> loadHomeCollapsibleBanner());
+                }
+            }
+        });
     }
 
     /** Bottom collapsible banner (ad script 401_home_a_banner_col), AdMob collapsible format. */

@@ -97,59 +97,56 @@ public class GeneralAdsManager {
         }
     }
 
+    private static long lastHomeInterShownAt = 0L;
+
+    /** Start loading the 401_home_a_inter interstitial early so the first transition can use it. */
+    public static void preloadHomeInter(Activity activity) {
+        if (mInterstitialAd == null) loadInterstitialAd(activity);
+    }
+
+    /**
+     * 401_home_a_inter (ad script): show an interstitial when moving between main screens or
+     * returning to a screen, at most once every time_show_inter_home seconds (RC, default 10),
+     * on/off with show_401_home_a_inter. onAdClosed always runs (after the ad, or straight away).
+     */
     public static void showInterstitialAdWithCounter(Activity activity, Runnable onAdClosed) {
-        if (PremiumPlanManager.shouldSkipAfterLoginAd(activity)) {
+        if (activity == null || activity.isFinishing()
+                || PremiumPlanManager.shouldSkipAfterLoginAd(activity)
+                || !ControlPreference.isHomeInterEnabled()) {
             if (onAdClosed != null) onAdClosed.run();
             return;
         }
-
-        int threshold = ControlPreference.getInterBottomAdsCount(); // Firebase: after how many clicks to show
-        if (threshold <= 0) {
-            onAdClosed.run();
+        long gapMs = Math.max(0, ControlPreference.getHomeInterGapSeconds()) * 1000L;
+        long now = android.os.SystemClock.elapsedRealtime();
+        boolean due = lastHomeInterShownAt == 0L || now - lastHomeInterShownAt >= gapMs;
+        Log.d(TAG, "home inter: due=" + due + " loaded=" + (mInterstitialAd != null));
+        if (!due || mInterstitialAd == null) {
+            if (mInterstitialAd == null) loadInterstitialAd(activity);
+            if (onAdClosed != null) onAdClosed.run();
             return;
         }
-
-        ControlPreference.incrementInterBottomAdsClickCount();
-        int currentCount = ControlPreference.getInterBottomAdsClickCount();
-        Log.d(TAG, "showInterstitialAdWithCounter: count=" + currentCount + " threshold=" + threshold);
-
-        if (currentCount >= threshold) {
-            if (mInterstitialAd != null) {
-                mInterstitialAd.setFullScreenContentCallback(new FullScreenContentCallback() {
-                    @Override
-                    public void onAdDismissedFullScreenContent() {
-                        mInterstitialAd = null;
-                        ControlPreference.resetInterBottomAdsClickCount();
-                        loadInterstitialAd(activity);
-                        if (onAdClosed != null) onAdClosed.run();
-                    }
-
-                    @Override
-                    public void onAdFailedToShowFullScreenContent(@NonNull AdError adError) {
-                        mInterstitialAd = null;
-                        loadInterstitialAd(activity);
-                        if (onAdClosed != null) onAdClosed.run();
-                    }
-
-                    @Override
-                    public void onAdShowedFullScreenContent() {
-                        mInterstitialAd = null;
-                    }
-                });
-                mInterstitialAd.show(activity);
-            } else {
-                // Ad was supposed to show but not loaded
+        InterstitialAd ad = mInterstitialAd;
+        mInterstitialAd = null;
+        ad.setFullScreenContentCallback(new FullScreenContentCallback() {
+            @Override
+            public void onAdDismissedFullScreenContent() {
+                lastHomeInterShownAt = android.os.SystemClock.elapsedRealtime();
                 loadInterstitialAd(activity);
                 if (onAdClosed != null) onAdClosed.run();
             }
-        } else {
-            // Threshold not reached
-            if (onAdClosed != null) onAdClosed.run();
-            // Preload for next time if needed
-            if (mInterstitialAd == null) {
+
+            @Override
+            public void onAdFailedToShowFullScreenContent(@NonNull AdError adError) {
                 loadInterstitialAd(activity);
+                if (onAdClosed != null) onAdClosed.run();
             }
-        }
+
+            @Override
+            public void onAdShowedFullScreenContent() {
+                lastHomeInterShownAt = android.os.SystemClock.elapsedRealtime();
+            }
+        });
+        ad.show(activity);
     }
 
     /**

@@ -808,5 +808,11 @@ public class ControlPreference {
     public static String getHomeBottomAd() {
         return manegePrefUtils().getString(HOME_BOTTOM_AD, "auto");
     }
+
+    // 401_home_a_inter: on/off + minimum seconds between interstitials (ad script).
+    public static void setHomeInterEnabled(boolean on) { manegePrefUtils().edit().putBoolean("show_401_home_a_inter", on).apply(); }
+    public static boolean isHomeInterEnabled() { return manegePrefUtils().getBoolean("show_401_home_a_inter", true); }
+    public static void setHomeInterGapSeconds(int s) { manegePrefUtils().edit().putInt("time_show_inter_home", s).apply(); }
+    public static int getHomeInterGapSeconds() { return manegePrefUtils().getInt("time_show_inter_home", 10); }
 }
 
