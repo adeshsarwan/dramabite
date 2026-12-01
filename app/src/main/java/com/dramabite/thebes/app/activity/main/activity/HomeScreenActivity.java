@@ -383,8 +383,28 @@ public class HomeScreenActivity extends BaseOtherActivity implements MyListFragm
 
     @Override
     public void startActivityForResult(android.content.Intent intent, int requestCode, Bundle options) {
-        openedInAppScreen = true;
+        if (isOwnAppScreen(intent)) openedInAppScreen = true;
         super.startActivityForResult(intent, requestCode, options);
+    }
+
+    /**
+     * Only our own screens (player, detail, search, ...) count. Ad activities (AdMob, Facebook) and the
+     * tutorial SDK's Welcome Back screen are started from Home too, but returning from those must not
+     * show 401_home_a_inter: coming back from the background is the wcb flow only (wcb native + wcb inter).
+     */
+    private boolean isOwnAppScreen(android.content.Intent intent) {
+        if (intent == null) return false;
+        android.content.ComponentName cn = intent.getComponent();
+        if (cn == null) {
+            try {
+                cn = intent.resolveActivity(getPackageManager());
+            } catch (Exception ignored) {
+                return false;
+            }
+        }
+        if (cn == null || !getPackageName().equals(cn.getPackageName())) return false;
+        String cls = cn.getClassName();
+        return cls.startsWith("com.dramabite.thebes.app.") && !cls.contains(".tutorial.");
     }
 
     @Override

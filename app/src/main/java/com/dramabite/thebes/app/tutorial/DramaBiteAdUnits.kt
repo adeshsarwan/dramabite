@@ -39,5 +39,5 @@ object DramaBiteAdUnits {
     // Home (host-owned, not part of kite)
     const val AD_401_HOME_A_NATIVE_COL = "ca-app-pub-2256714742649688/3693013510" // collapsible native
     const val AD_401_HOME_A_BANNER_COL = "ca-app-pub-2256714742649688/5389946409" // via RC publisher_Banner_Ad_Id
-    const val AD_401_HOME_A_INTER = "ca-app-pub-2256714742649688/2188360159"      // via RC publisher_Interstitial_Ad_Id
+    const val AD_401_HOME_A_INTER = "ca-app-pub-2256714742649688/4493678030"      // via RC publisher_Interstitial_Ad_Id (The Arrows, 1 Dec: same unit as 401_wcb_o_inter)
 }
