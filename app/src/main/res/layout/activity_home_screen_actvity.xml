@@ -1,13 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/main"
+    android:id="@+id/homeRoot"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@drawable/background_home"
-    android:orientation="vertical"
     tools:context=".activity.main.activity.HomeScreenActivity">
+
+<LinearLayout
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
 
     <androidx.viewpager2.widget.ViewPager2
         android:id="@+id/viewPagerMain"
@@ -183,4 +188,30 @@
     </LinearLayout>
 
 
+    <!-- Native over banner (The Arrows ads 1.2.0): banner slot below the navigation. -->
+    <FrameLayout
+        android:id="@+id/nativeOverBannerCollapsed"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="#161616">
+
+        <include layout="@layout/ads_load_fb_banner" />
+    </FrameLayout>
+
+    <View
+        android:id="@+id/systemNavSpacer"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:background="#161616" />
+
 </LinearLayout>
+
+    <!-- Native card drawn over the navigation and the banner (declared last = on top). -->
+    <com.ads.feature.nativead.overbanner.NativeOverBannerExpandedView
+        android:id="@+id/nativeOverBannerExpanded"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        app:layoutLoading="@layout/ads_loading_native_medium" />
+
+</FrameLayout>

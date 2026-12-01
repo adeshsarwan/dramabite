@@ -1,6 +1,7 @@
 package com.dramabite.thebes.app.activity.main.activity;
 
 import com.dramabite.thebes.app.tutorial.TutorialBootstrap;
+import com.dramabite.thebes.app.tutorial.HomeNativeOverBanner;
 import android.Manifest;
 import android.app.Activity;
 import android.app.Dialog;
@@ -67,11 +68,22 @@ public class HomeScreenActivity extends BaseOtherActivity implements MyListFragm
             binding.getRoot().setOnApplyWindowInsetsListener((v, insets) -> {
                 Insets systemBars = insets.getInsets(WindowInsets.Type.systemBars());
                 v.setPadding(systemBars.left, systemBars.top, systemBars.right, 0);
-                binding.bottomNavContainer.setPadding(0, 0, 0, systemBars.bottom);
+                // Bottom inset below nav + banner, and lift the native card above the system bar.
+                android.view.ViewGroup.LayoutParams sp = binding.systemNavSpacer.getLayoutParams();
+                sp.height = systemBars.bottom;
+                binding.systemNavSpacer.setLayoutParams(sp);
+                android.widget.FrameLayout.LayoutParams ep =
+                        (android.widget.FrameLayout.LayoutParams) binding.nativeOverBannerExpanded.getLayoutParams();
+                ep.bottomMargin = systemBars.bottom;
+                binding.nativeOverBannerExpanded.setLayoutParams(ep);
                 return insets;
             });
         }
 
+
+        // The Arrows "Native over banner" (401_home_a_native_col over 401_home_a_banner_col),
+        // shared by all four main tabs.
+        HomeNativeOverBanner.start(this, binding.nativeOverBannerExpanded, binding.nativeOverBannerCollapsed);
 
         getLanguage();
         setViewPagers();

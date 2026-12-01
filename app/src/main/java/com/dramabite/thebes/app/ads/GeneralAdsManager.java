@@ -98,10 +98,44 @@ public class GeneralAdsManager {
     }
 
     private static long lastHomeInterShownAt = 0L;
+    private static InterstitialAd homeInterAd;
+    private static boolean homeInterLoading = false;
 
-    /** Start loading the 401_home_a_inter interstitial early so the first transition can use it. */
+    /** 401_home_a_inter unit: RC publisher_Interstitial_Ad_Id, else the ad-script id. */
+    private static String homeInterUnit() {
+        List<String> ids = ControlPreference.get_InterList_Ids_List();
+        if (ids != null) {
+            for (String id : ids) {
+                if (id != null && !id.trim().isEmpty()) return id.trim();
+            }
+        }
+        return com.dramabite.thebes.app.tutorial.DramaBiteAdUnits.AD_401_HOME_A_INTER;
+    }
+
+    /**
+     * Loads the 401_home_a_inter interstitial. Only premium users are skipped: the legacy
+     * after_login_ads_show flag (false) used to block this for everyone.
+     */
     public static void preloadHomeInter(Activity activity) {
-        if (mInterstitialAd == null) loadInterstitialAd(activity);
+        if (activity == null || homeInterLoading || homeInterAd != null) return;
+        if (PremiumPlanManager.isPremiumActive(activity) || !ControlPreference.isHomeInterEnabled()) return;
+        homeInterLoading = true;
+        InterstitialAd.load(activity, homeInterUnit(), new AdRequest.Builder().build(),
+                new InterstitialAdLoadCallback() {
+                    @Override
+                    public void onAdLoaded(@NonNull InterstitialAd ad) {
+                        homeInterLoading = false;
+                        homeInterAd = ad;
+                        Log.d(TAG, "home inter loaded");
+                    }
+
+                    @Override
+                    public void onAdFailedToLoad(@NonNull LoadAdError error) {
+                        homeInterLoading = false;
+                        homeInterAd = null;
+                        Log.d(TAG, "home inter failed: " + error.getMessage());
+                    }
+                });
     }
 
     /**
@@ -111,7 +145,7 @@ public class GeneralAdsManager {
      */
     public static void showInterstitialAdWithCounter(Activity activity, Runnable onAdClosed) {
         if (activity == null || activity.isFinishing()
-                || PremiumPlanManager.shouldSkipAfterLoginAd(activity)
+                || PremiumPlanManager.isPremiumActive(activity)
                 || !ControlPreference.isHomeInterEnabled()) {
             if (onAdClosed != null) onAdClosed.run();
             return;
@@ -119,25 +153,25 @@ public class GeneralAdsManager {
         long gapMs = Math.max(0, ControlPreference.getHomeInterGapSeconds()) * 1000L;
         long now = android.os.SystemClock.elapsedRealtime();
         boolean due = lastHomeInterShownAt == 0L || now - lastHomeInterShownAt >= gapMs;
-        Log.d(TAG, "home inter: due=" + due + " loaded=" + (mInterstitialAd != null));
-        if (!due || mInterstitialAd == null) {
-            if (mInterstitialAd == null) loadInterstitialAd(activity);
+        Log.d(TAG, "home inter: due=" + due + " loaded=" + (homeInterAd != null));
+        if (!due || homeInterAd == null) {
+            preloadHomeInter(activity);
             if (onAdClosed != null) onAdClosed.run();
             return;
         }
-        InterstitialAd ad = mInterstitialAd;
-        mInterstitialAd = null;
+        InterstitialAd ad = homeInterAd;
+        homeInterAd = null;
         ad.setFullScreenContentCallback(new FullScreenContentCallback() {
             @Override
             public void onAdDismissedFullScreenContent() {
                 lastHomeInterShownAt = android.os.SystemClock.elapsedRealtime();
-                loadInterstitialAd(activity);
+                preloadHomeInter(activity);
                 if (onAdClosed != null) onAdClosed.run();
             }
 
             @Override
             public void onAdFailedToShowFullScreenContent(@NonNull AdError adError) {
-                loadInterstitialAd(activity);
+                preloadHomeInter(activity);
                 if (onAdClosed != null) onAdClosed.run();
             }
 

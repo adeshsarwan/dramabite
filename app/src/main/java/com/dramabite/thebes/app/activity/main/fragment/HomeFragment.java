@@ -134,32 +134,9 @@ public class HomeFragment extends Fragment {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
-        // SDK collapsible native. Other post-login ads stay off while
-        // after_login_ads_show is false. Premium still hides this slot.
-        if (com.dramabite.thebes.app.ads.PremiumPlanManager.isPremiumActive(requireContext())) {
-            collapseHomeBottomAdSlot();
-        } else {
-            binding.SmallNative.setVisibility(View.VISIBLE);
-            String mode = ControlPreference.getHomeBottomAd();
-            if ("banner".equalsIgnoreCase(mode)) {
-                loadHomeCollapsibleBanner();
-            } else {
-                loadHomeCollapsibleNative();
-                if (!"native".equalsIgnoreCase(mode)) {
-                    // auto (ad script): collapsible native first; once the user collapses it,
-                    // 401_home_a_banner_col takes its place at the bottom.
-                    watchHomeNativeCollapse();
-                    // ...and if no collapsible native shows at all, use the banner instead.
-                    homeAdHandler.postDelayed(() -> {
-                        if (binding == null || !isAdded()) return;
-                        View nativeView = binding.homeCollapsibleNative;
-                        if (nativeView.getHeight() == 0 || nativeView.getVisibility() != View.VISIBLE) {
-                            loadHomeCollapsibleBanner();
-                        }
-                    }, HOME_NATIVE_FALLBACK_MS);
-                }
-            }
-        }
+        // Bottom ad moved to HomeScreenActivity: The Arrows "Native over banner" unit, shared by
+        // all four main tabs (401_home_a_native_col over 401_home_a_banner_col).
+        collapseHomeBottomAdSlot();
     }
 
     @Override
