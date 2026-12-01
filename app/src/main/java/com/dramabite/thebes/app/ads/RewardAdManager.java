@@ -466,12 +466,16 @@ public class RewardAdManager {
         player.pause();
         binding.seekbar.setEnabled(false);
 
-        // Locked episodes play only after payment (coins / premium). No free ad unlock.
+        // Locked episode: unlock with coins / premium, or watch a rewarded ad (ad script
+        // 601_unlock_a_reward) while the user still has free ad unlocks left.
+        boolean canWatchAd = getRewardUsedCount() < getRewardLimit();
         if (binding.btnWatchToAds != null) {
-            binding.btnWatchToAds.setVisibility(View.GONE);
+            binding.btnWatchToAds.setVisibility(canWatchAd ? View.VISIBLE : View.GONE);
+            binding.btnWatchToAds.setOnClickListener(v -> showRewardAd(player, binding, unlockKey));
         }
-        if (binding.textWatchFreeVideos != null) {
-            binding.textWatchFreeVideos.setVisibility(View.GONE);
+        updateWatchAdAttemptsText(binding);
+        if (canWatchAd && rewardedAd == null) {
+            loadRewardAd();
         }
 
         FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
@@ -1141,10 +1145,20 @@ public class RewardAdManager {
         });
 
         ad.show((Activity) context, reward -> {
-            // Reward ads no longer unlock locked episodes — payment (coins/premium) required.
+            // Rewarded ad watched to the end: unlock this episode and resume playback.
             incrementRewardUsed();
+            markEpisodeUnlocked(unlockKey);
             adShowing = false;
-            Toast.makeText(context, "Please unlock with coins or membership", Toast.LENGTH_SHORT).show();
+            notifyLockUiHidden();
+            if (binding != null) {
+                binding.relativeWatchToUnlock.setVisibility(View.GONE);
+                updateWatchAdAttemptsText(binding);
+                binding.seekbar.setEnabled(true);
+            }
+            if (player != null) {
+                player.setPlayWhenReady(true);
+                player.play();
+            }
             loadRewardAd();
         });
     }
