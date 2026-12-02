@@ -248,8 +248,18 @@ public class ControlPreference {
         manegePrefUtils().edit().putString(store_lan, value).apply();
     }
 
+    /** Content languages the drama API (v1/languages) actually serves. Only English today. */
+    private static final java.util.Set<String> CONTENT_LANGUAGES =
+            new java.util.HashSet<>(java.util.Collections.singletonList("en"));
+
+    /**
+     * Language used for content API calls (episodes, ranking, detail). The UI can be in any
+     * language the user picked, but the catalog is English-only: requesting e.g. "de" returns
+     * an empty list and Home never loads (Google Play removal, Dec 2026). Fall back to "en".
+     */
     public static String getLanguage() {
-        return manegePrefUtils().getString(store_lan, "en");
+        String lang = manegePrefUtils().getString(store_lan, "en");
+        return CONTENT_LANGUAGES.contains(lang) ? lang : "en";
     }
 
     public static void setAppLanguage(String value) {
