@@ -3,4 +3,5 @@
 <resources>
     <color name="ads_colorPrimary">#8E5CF7</color>
     <color name="ads_colorWhite">#FFFFFF</color>
+    <color name="snack_splash_bg">#10083A</color>
 </resources>

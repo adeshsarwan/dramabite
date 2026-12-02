@@ -144,7 +144,7 @@
             android:name=".tutorial.AppSplashActivity"
             android:exported="true"
             android:screenOrientation="portrait"
-            android:theme="@style/Theme.MyApp.TutorialDark">
+            android:theme="@style/Theme.MyApp.SnackSplash">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />

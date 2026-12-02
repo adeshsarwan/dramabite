@@ -315,12 +315,12 @@
       "splash_inter": {
         "format": "inter",
         "ids": [],
-        "timeout_ms": 8000
+        "timeout_ms": 5000
       },
       "splash_inter_old": {
         "format": "inter",
         "ids": [],
-        "timeout_ms": 6000
+        "timeout_ms": 4000
       },
       "lfo1_native": {
         "format": "native",

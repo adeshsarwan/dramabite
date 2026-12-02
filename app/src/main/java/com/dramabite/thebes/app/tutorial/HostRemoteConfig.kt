@@ -41,8 +41,17 @@ object HostRemoteConfig {
                     .setMinimumFetchIntervalInSeconds(0)
                     .build()
             )
-            Tasks.await(remoteConfig.fetch(0), 20, TimeUnit.SECONDS)
-            Tasks.await(remoteConfig.activate(), 10, TimeUnit.SECONDS)
+            // Splash waits on this: cap the network fetch, fall back to the last fetched values.
+            try {
+                Tasks.await(remoteConfig.fetch(0), 4, TimeUnit.SECONDS)
+            } catch (e: Exception) {
+                Log.w(TAG, "RC fetch slow/failed — using last fetched values", e)
+            }
+            try {
+                Tasks.await(remoteConfig.activate(), 2, TimeUnit.SECONDS)
+            } catch (e: Exception) {
+                Log.w(TAG, "RC activate failed", e)
+            }
 
             // Base config: Firebase appVersionCode{N} if present, else the bundled asset.
             // (DramaSnack keeps only the buyer's ad parameters in Firebase.)

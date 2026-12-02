@@ -124,4 +124,8 @@
 
     <!-- Was provided by The Arrows AdSdk; kept for the legacy native layouts. -->
     <style name="ads_AppTheme.Ads" parent="AppTheme.Ads" />
+    <!-- Cold start: icon is drawn by the window before the app's first frame (no blank screen). -->
+    <style name="Theme.MyApp.SnackSplash" parent="Theme.MyApp.TutorialDark">
+        <item name="android:windowBackground">@drawable/snack_splash_window</item>
+    </style>
 </resources>

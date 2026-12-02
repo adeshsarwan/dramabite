@@ -38,6 +38,7 @@ import com.thebes.adkit.core.AdKeys
 import com.thebes.adkit.ui.AdKitMaterialTheme
 import com.thebes.adkit.ui.NativeAdSlot
 import com.thebes.adkit.ui.c
+import kotlinx.coroutines.async
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.suspendCancellableCoroutine
@@ -86,13 +87,19 @@ open class AdKitSplashActivity : ComponentActivity(), AdKitFlowScreen {
         val t0 = SystemClock.elapsedRealtime()
         AdKit.prefs.openCount = AdKit.prefs.openCount + 1
         lifecycleScope.launch {
-            onLoadConfig()
+            // Config, consent and the Mobile Ads SDK start in parallel (they used to run one
+            // after another and kept users on splash for 10+ seconds).
+            val config = async { onLoadConfig() }
             suspendCancellableCoroutine { cont ->
                 AdKit.consent.gather(this@AdKitSplashActivity) { if (cont.isActive) cont.resume(Unit) }
             }
-            suspendCancellableCoroutine { cont ->
-                AdKit.startMobileAds(this@AdKitSplashActivity) { if (cont.isActive) cont.resume(Unit) }
+            val ads = async {
+                suspendCancellableCoroutine { cont ->
+                    AdKit.startMobileAds(this@AdKitSplashActivity) { if (cont.isActive) cont.resume(Unit) }
+                }
             }
+            config.await()
+            ads.await()
             val newUser = !AdKit.flow.isFirstOpenDone()
             val ao = AdKit.appOpenSettings()
             val interKey = when {

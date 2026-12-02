@@ -51,8 +51,8 @@ object AdKitBootstrap {
             // Default placements (ids empty → filled by RC, or by test mode).
             placement(AdKeys.SPLASH_NATIVE, AdFormat.NATIVE, style = NativeStyle.MEDIUM, screen = "splash")
             placement(AdKeys.SPLASH_NATIVE_OLD, AdFormat.NATIVE, style = NativeStyle.MEDIUM, screen = "splash")
-            placement(AdKeys.SPLASH_INTER, AdFormat.INTERSTITIAL, timeoutMs = 8_000, screen = "splash")
-            placement(AdKeys.SPLASH_INTER_OLD, AdFormat.INTERSTITIAL, timeoutMs = 6_000, screen = "splash")
+            placement(AdKeys.SPLASH_INTER, AdFormat.INTERSTITIAL, timeoutMs = 5_000, screen = "splash")
+            placement(AdKeys.SPLASH_INTER_OLD, AdFormat.INTERSTITIAL, timeoutMs = 4_000, screen = "splash")
             placement(AdKeys.LFO1_NATIVE, AdFormat.NATIVE, style = NativeStyle.MEDIUM, screen = "language")
             placement(AdKeys.LFO2_NATIVE, AdFormat.NATIVE, style = NativeStyle.MEDIUM, screen = "language")
             placement(AdKeys.ONB1_NATIVE, AdFormat.NATIVE, style = NativeStyle.SMALL, screen = "onboarding")
