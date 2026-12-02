@@ -16,6 +16,10 @@ jobs:
         id: app
         run: |
           key=$(echo "${GITHUB_REF_NAME}" | grep -o 'AAP[0-9]*' || true)
+          # Non-AAP apps: app/inhouse-<name> uses RELEASE_JKS_<NAME> / RELEASE_PROPS_<NAME>
+          if [ -z "$key" ]; then
+            key=$(echo "${GITHUB_REF_NAME}" | sed -n 's#^app/inhouse-##p' | tr '[:lower:]-' '[:upper:]_')
+          fi
           echo "key=$key" >> "$GITHUB_OUTPUT"
           echo "App key: ${key:-none}"
 
