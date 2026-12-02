@@ -64,10 +64,26 @@ open class AdKitOnboardingActivity : ComponentActivity(), AdKitFlowScreen {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         pages.clear()
-        pages.addAll(AdKit.config.pages.filter { it !is OnboardingPage.FullNative || AdKit.canShow(it.nativeKey) })
+        // A full-screen native page is added only once its ad has loaded, so it is never empty.
+        pages.addAll(AdKit.config.pages.filter { it !is OnboardingPage.FullNative || fullReady(it) })
+        AdKit.config.pages.filterIsInstance<OnboardingPage.FullNative>().forEach { AdKit.preloadNative(this, it.nativeKey) }
         AdKit.preloadInter(this, AdKeys.INTER_ONBOARD)
         setContent {
             AdKitMaterialTheme(AdKit.config.theme) { Screen() }
+        }
+    }
+
+    private fun fullReady(p: OnboardingPage.FullNative) =
+        AdKit.canShow(p.nativeKey) && AdKit.natives.hasReady(p.nativeKey)
+
+    /** Insert a full-native page that loaded late, if the user has not passed its spot yet. */
+    private fun insertLateFullPages(currentPage: Int) {
+        val all = AdKit.config.pages
+        all.forEachIndexed { cfgIndex, page ->
+            if (page is OnboardingPage.FullNative && page !in pages && fullReady(page)) {
+                val before = all.subList(0, cfgIndex).count { it in pages }
+                if (before > currentPage) pages.add(before, page)
+            }
         }
     }
 
@@ -90,6 +106,7 @@ open class AdKitOnboardingActivity : ComponentActivity(), AdKitFlowScreen {
 
         // Preload the natives of the next two pages.
         LaunchedEffect(pagerState.currentPage, count) {
+            insertLateFullPages(pagerState.currentPage)
             for (i in pagerState.currentPage + 1..pagerState.currentPage + 2) {
                 when (val p = pages.getOrNull(i)) {
                     is OnboardingPage.Content -> p.nativeKey?.let { AdKit.preloadNative(this@AdKitOnboardingActivity, it) }

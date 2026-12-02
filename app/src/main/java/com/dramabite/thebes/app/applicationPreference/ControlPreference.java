@@ -297,6 +297,27 @@ public class ControlPreference {
         manegePrefUtils().edit().putInt(store_firebase_WatchAdFreeVideo, value).apply();
     }
 
+    // ---- episode_unlock (Remote Config) ----
+    private static final String store_watch_ad_unlock_enabled = "store_watch_ad_unlock_enabled";
+    private static final String store_episode_coin_cost = "store_episode_coin_cost";
+
+    public static void setWatchAdUnlockEnabled(boolean value) {
+        manegePrefUtils().edit().putBoolean(store_watch_ad_unlock_enabled, value).apply();
+    }
+
+    public static boolean isWatchAdUnlockEnabled() {
+        return manegePrefUtils().getBoolean(store_watch_ad_unlock_enabled, true);
+    }
+
+    public static void setEpisodeCoinCost(long value) {
+        manegePrefUtils().edit().putLong(store_episode_coin_cost, value).apply();
+    }
+
+    public static long getEpisodeCoinCost() {
+        long v = manegePrefUtils().getLong(store_episode_coin_cost, 20L);
+        return v > 0 ? v : 20L;
+    }
+
     public static int getWatchAdFreeVideo() {
         return manegePrefUtils().getInt(store_firebase_WatchAdFreeVideo, 0);
     }

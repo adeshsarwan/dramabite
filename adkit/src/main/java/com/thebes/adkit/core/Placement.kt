@@ -51,10 +51,12 @@ data class Placement(
     val timeoutMs: Long = 8_000,
     /** Show only on every N-th call to show (1 = every time). */
     val everyN: Int = 1,
+    /** Screen this ad lives on; switched off with "adkit.screens.<screen>": false. */
+    val screen: String? = null,
 ) {
     companion object {
-        fun fromJson(key: String, o: JSONObject, defaultFormat: AdFormat?): Placement? {
-            val format = AdFormat.parse(o.optString("format", "")) ?: defaultFormat ?: return null
+        fun fromJson(key: String, o: JSONObject, defaults: Placement?): Placement? {
+            val format = AdFormat.parse(o.optString("format", "")) ?: defaults?.format ?: return null
             val arr = o.optJSONArray("ids")
             val ids = buildList {
                 if (arr != null) for (i in 0 until arr.length()) {
@@ -73,6 +75,7 @@ data class Placement(
                 intervalSec = o.optInt("interval_sec", 0),
                 timeoutMs = o.optLong("timeout_ms", 8_000),
                 everyN = o.optInt("every_n", 1).coerceAtLeast(1),
+                screen = o.optString("screen", "").ifBlank { defaults?.screen },
             )
         }
 

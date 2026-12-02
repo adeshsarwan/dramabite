@@ -31,7 +31,7 @@ import org.json.JSONObject
 class TopUpActivity : BaseOtherActivity() {
     lateinit var binding: ActivityTopUpBinding
     private val mainHandler = Handler(Looper.getMainLooper())
-    val EPISODE_COIN_COST: Long = 20L
+    val EPISODE_COIN_COST: Long get() = ControlPreference.getEpisodeCoinCost()
     private var isPaymentProcessing = false
 
 

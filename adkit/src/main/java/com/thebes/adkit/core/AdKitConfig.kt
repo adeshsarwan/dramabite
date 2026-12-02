@@ -46,9 +46,20 @@ class AdKitConfig internal constructor() {
         intervalSec: Int = 0,
         timeoutMs: Long = 8_000,
         everyN: Int = 1,
+        screen: String? = null,
     ) {
-        defaultPlacements[key] = Placement(key, format, ids.toList(), enabled, style, intervalSec, timeoutMs, everyN)
+        defaultPlacements[key] = Placement(key, format, ids.toList(), enabled, style, intervalSec, timeoutMs, everyN, screen)
     }
+
+    /** Screen names used by "adkit.screens" and "app_open.excluded_screens". */
+    internal val screenActivities = linkedMapOf<Class<out Activity>, String>()
+
+    fun screen(name: String, vararg activities: Class<out Activity>) {
+        activities.forEach { screenActivities[it] = name }
+    }
+
+    /** App open defaults (overridden by Remote Config "adkit.app_open"). */
+    val appOpen = AppOpenSettings()
 
     fun theme(block: AdKitTheme.() -> Unit) = theme.block()
 
@@ -60,6 +71,39 @@ class AdKitConfig internal constructor() {
     fun languages(block: LanguagesBuilder.() -> Unit) = LanguagesBuilder(languages).block()
 
     fun onboarding(block: OnboardingBuilder.() -> Unit) = OnboardingBuilder(pages).block()
+}
+
+/**
+ * App open rules. Remote Config "adkit.app_open":
+ * { enabled, on_resume, on_cold_start, on_notification, min_background_sec, interval_sec,
+ *   max_per_session, excluded_screens: [..], fallback: "none" | "inter" | "welcome_native" }
+ * Never shows a cover screen without an ad: on no fill the user just returns to the app.
+ */
+class AppOpenSettings {
+    var enabled: Boolean = true
+    var onResume: Boolean = true
+    var onColdStart: Boolean = false
+    var onNotification: Boolean = true
+    var minBackgroundSec: Int = 30
+    var intervalSec: Int = 60
+    var maxPerSession: Int = 3
+    val excludedScreens = mutableSetOf<String>()
+    var fallback: String = "none"
+
+    internal fun apply(o: org.json.JSONObject) {
+        enabled = o.optBoolean("enabled", enabled)
+        onResume = o.optBoolean("on_resume", onResume)
+        onColdStart = o.optBoolean("on_cold_start", onColdStart)
+        onNotification = o.optBoolean("on_notification", onNotification)
+        minBackgroundSec = o.optInt("min_background_sec", minBackgroundSec)
+        intervalSec = o.optInt("interval_sec", intervalSec)
+        maxPerSession = o.optInt("max_per_session", maxPerSession)
+        o.optJSONArray("excluded_screens")?.let { arr ->
+            excludedScreens.clear()
+            for (i in 0 until arr.length()) arr.optString(i).takeIf { it.isNotBlank() }?.let { excludedScreens += it }
+        }
+        fallback = o.optString("fallback", fallback)
+    }
 }
 
 /** Colours as ARGB ints. `hex("#8E5CF7")` helper is available inside the block. */
@@ -139,4 +183,5 @@ object AdKeys {
     const val INTER_REELS = "inter_reels"
     const val REWARDED_UNLOCK = "rewarded_unlock"
     const val BANNER = "banner"
+    const val WELCOME_NATIVE = "welcome_native"
 }

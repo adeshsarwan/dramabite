@@ -194,7 +194,11 @@ object HostRemoteConfig {
                 ControlPreference.set_RewardList_Ids_List(ids(AdKeys.REWARDED_UNLOCK))
                 ControlPreference.set_NativeList_Ids_List(ids(AdKeys.HOME_NATIVE))
                 ControlPreference.set_BannerList_Ids_List(ids(AdKeys.BANNER))
-                ControlPreference.set_AppOpenList_Ids_List(ids(AdKeys.APP_OPEN_RESUME))
+                // Legacy app open = push-notification open only (AdKit handles resume).
+                val ao = AdKit.appOpenSettings()
+                ControlPreference.set_AppOpenList_Ids_List(
+                    if (ao.enabled && ao.onNotification) ids(AdKeys.APP_OPEN_RESUME) else ArrayList()
+                )
                 ControlPreference.set_HomeNativeCol_Ids_List(ids(AdKeys.HOME_NATIVE_SMALL))
             }
 
@@ -209,6 +213,18 @@ object HostRemoteConfig {
             ControlPreference.setInterBottomAdsCount(root.getInt("inter_bottom_ads_count"))
             ControlPreference.setExoplayerImaShow(root.getBoolean("exo_player_ima_show"))
             ControlPreference.setExoplayerImaAfterReelsShowCount(root.getInt("exo_player_ima_ads_count"))
+
+            // AdKit apps: per-placement / per-screen switches replace the old global gate.
+            if (root.has("adkit")) ControlPreference.setAfterLoginAdsShow(AdKit.adsEnabled)
+
+            // Episode unlock rules (overrides the legacy int_* keys when present):
+            // { free_episodes, watch_ad_to_unlock, max_ad_unlocks_per_day, coins_per_episode }
+            root.optJSONObject("episode_unlock")?.let { eu ->
+                if (eu.has("free_episodes")) ControlPreference.setUserFreeEpisodes(eu.optInt("free_episodes"))
+                ControlPreference.setWatchAdUnlockEnabled(eu.optBoolean("watch_ad_to_unlock", true))
+                if (eu.has("max_ad_unlocks_per_day")) ControlPreference.setWatchAdFreeVideo(eu.optInt("max_ad_unlocks_per_day"))
+                if (eu.has("coins_per_episode")) ControlPreference.setEpisodeCoinCost(eu.optLong("coins_per_episode"))
+            }
 
             val engine = root.getJSONObject("engine_box")
             ControlPreference.setMainBaseUrl(engine.getString("main_base_url"))

@@ -265,6 +265,33 @@
     "enabled": true,
     "test_mode": true,
     "cooldown_sec": 20,
+    "screens": {
+      "splash": true,
+      "language": true,
+      "onboarding": true,
+      "home": true,
+      "player": true,
+      "search": true,
+      "settings": true,
+      "welcome_back": true,
+      "premium": false,
+      "login": false
+    },
+    "app_open": {
+      "enabled": true,
+      "on_resume": true,
+      "on_cold_start": false,
+      "on_notification": true,
+      "min_background_sec": 30,
+      "interval_sec": 60,
+      "max_per_session": 3,
+      "excluded_screens": [
+        "player",
+        "premium",
+        "login"
+      ],
+      "fallback": "none"
+    },
     "placements": {
       "splash_native": {
         "format": "native",
@@ -347,7 +374,18 @@
       "banner": {
         "format": "banner",
         "ids": []
+      },
+      "welcome_native": {
+        "format": "native",
+        "style": "large",
+        "ids": []
       }
     }
+  },
+  "episode_unlock": {
+    "free_episodes": 10,
+    "watch_ad_to_unlock": true,
+    "max_ad_unlocks_per_day": 10,
+    "coins_per_episode": 20
   }
 }

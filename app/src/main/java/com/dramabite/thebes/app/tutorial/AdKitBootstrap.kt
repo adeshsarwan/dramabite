@@ -7,6 +7,13 @@ import com.dramabite.thebes.app.activity.full_reels.ReelsShowActivity
 import com.dramabite.thebes.app.activity.login.LoginMainActivity
 import com.dramabite.thebes.app.activity.login.OtpReceiveScreen
 import com.dramabite.thebes.app.activity.main.activity.HomeScreenActivity
+import com.dramabite.thebes.app.activity.main.activity.SplashScreenActivity
+import com.dramabite.thebes.app.activity.premium.ConsumptionRewardScreen
+import com.dramabite.thebes.app.activity.search.SearchSeriesActivity
+import com.dramabite.thebes.app.activity.setting.GiftsActivity
+import com.dramabite.thebes.app.activity.setting.MyWalletActivity
+import com.dramabite.thebes.app.activity.setting.SettingAppActivity
+import com.thebes.adkit.flow.AdKitWelcomeBackActivity
 import com.dramabite.thebes.app.activity.premium.PremiumActivity
 import com.dramabite.thebes.app.activity.premium.PremiumMemberActivity
 import com.dramabite.thebes.app.activity.premium.TopUpActivity
@@ -42,23 +49,39 @@ object AdKitBootstrap {
             fullScreenCooldownSec = 20
 
             // Default placements (ids empty → filled by RC, or by test mode).
-            placement(AdKeys.SPLASH_NATIVE, AdFormat.NATIVE, style = NativeStyle.MEDIUM)
-            placement(AdKeys.SPLASH_NATIVE_OLD, AdFormat.NATIVE, style = NativeStyle.MEDIUM)
-            placement(AdKeys.SPLASH_INTER, AdFormat.INTERSTITIAL, timeoutMs = 8_000)
-            placement(AdKeys.SPLASH_INTER_OLD, AdFormat.INTERSTITIAL, timeoutMs = 6_000)
-            placement(AdKeys.LFO1_NATIVE, AdFormat.NATIVE, style = NativeStyle.MEDIUM)
-            placement(AdKeys.LFO2_NATIVE, AdFormat.NATIVE, style = NativeStyle.MEDIUM)
-            placement(AdKeys.ONB1_NATIVE, AdFormat.NATIVE, style = NativeStyle.SMALL)
-            placement(AdKeys.ONB_FULL_NATIVE, AdFormat.NATIVE, style = NativeStyle.FULL)
-            placement(AdKeys.ONB4_NATIVE, AdFormat.NATIVE, style = NativeStyle.SMALL)
-            placement(AdKeys.INTER_ONBOARD, AdFormat.INTERSTITIAL, timeoutMs = 5_000)
+            placement(AdKeys.SPLASH_NATIVE, AdFormat.NATIVE, style = NativeStyle.MEDIUM, screen = "splash")
+            placement(AdKeys.SPLASH_NATIVE_OLD, AdFormat.NATIVE, style = NativeStyle.MEDIUM, screen = "splash")
+            placement(AdKeys.SPLASH_INTER, AdFormat.INTERSTITIAL, timeoutMs = 8_000, screen = "splash")
+            placement(AdKeys.SPLASH_INTER_OLD, AdFormat.INTERSTITIAL, timeoutMs = 6_000, screen = "splash")
+            placement(AdKeys.LFO1_NATIVE, AdFormat.NATIVE, style = NativeStyle.MEDIUM, screen = "language")
+            placement(AdKeys.LFO2_NATIVE, AdFormat.NATIVE, style = NativeStyle.MEDIUM, screen = "language")
+            placement(AdKeys.ONB1_NATIVE, AdFormat.NATIVE, style = NativeStyle.SMALL, screen = "onboarding")
+            placement(AdKeys.ONB_FULL_NATIVE, AdFormat.NATIVE, style = NativeStyle.FULL, screen = "onboarding")
+            placement(AdKeys.ONB4_NATIVE, AdFormat.NATIVE, style = NativeStyle.SMALL, screen = "onboarding")
+            placement(AdKeys.INTER_ONBOARD, AdFormat.INTERSTITIAL, timeoutMs = 5_000, screen = "onboarding")
             placement(AdKeys.APP_OPEN_RESUME, AdFormat.APP_OPEN, intervalSec = 60)
-            placement(AdKeys.HOME_NATIVE, AdFormat.NATIVE, style = NativeStyle.MEDIUM)
-            placement(AdKeys.HOME_NATIVE_SMALL, AdFormat.NATIVE, style = NativeStyle.SMALL)
-            placement(AdKeys.INTER_GENERAL, AdFormat.INTERSTITIAL)
-            placement(AdKeys.INTER_REELS, AdFormat.INTERSTITIAL)
-            placement(AdKeys.REWARDED_UNLOCK, AdFormat.REWARDED, timeoutMs = 10_000)
-            placement(AdKeys.BANNER, AdFormat.BANNER)
+
+            placement(AdKeys.HOME_NATIVE, AdFormat.NATIVE, style = NativeStyle.MEDIUM, screen = "home")
+            placement(AdKeys.HOME_NATIVE_SMALL, AdFormat.NATIVE, style = NativeStyle.SMALL, screen = "home")
+            placement(AdKeys.INTER_GENERAL, AdFormat.INTERSTITIAL, screen = "home")
+            placement(AdKeys.INTER_REELS, AdFormat.INTERSTITIAL, screen = "player")
+            placement(AdKeys.REWARDED_UNLOCK, AdFormat.REWARDED, timeoutMs = 10_000, screen = "player")
+            placement(AdKeys.BANNER, AdFormat.BANNER, screen = "home")
+            placement(AdKeys.WELCOME_NATIVE, AdFormat.NATIVE, style = NativeStyle.LARGE, screen = "welcome_back")
+
+            // Screen names for Remote Config "adkit.screens" and "adkit.app_open.excluded_screens".
+            screen("splash", AppSplashActivity::class.java, SplashScreenActivity::class.java)
+            screen("language", AppLanguageActivity::class.java)
+            screen("onboarding", AppOnboardingActivity::class.java)
+            screen("home", HomeScreenActivity::class.java)
+            screen("player", ReelsShowActivity::class.java)
+            screen("search", SearchSeriesActivity::class.java)
+            screen("premium", PremiumActivity::class.java, PremiumMemberActivity::class.java, TopUpActivity::class.java, ConsumptionRewardScreen::class.java)
+            screen("settings", SettingAppActivity::class.java, MyWalletActivity::class.java, GiftsActivity::class.java)
+            screen("login", LoginMainActivity::class.java, OtpReceiveScreen::class.java)
+            screen("welcome_back", AdKitWelcomeBackActivity::class.java)
+
+            appOpen.excludedScreens += listOf("player", "premium", "login")
 
             theme {
                 val brand = hex("#8E5CF7")

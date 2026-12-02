@@ -8,4 +8,6 @@
     <string name="adkit_done">Done</string>
     <string name="adkit_ad_loading">Ad loading…</string>
     <string name="adkit_swipe_continue">Swipe or tap Next to continue</string>
+    <string name="adkit_welcome_back">Welcome back</string>
+    <string name="adkit_continue">Continue</string>
 </resources>

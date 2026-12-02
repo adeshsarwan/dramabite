@@ -90,6 +90,7 @@ public class RewardAdManager {
     private static final String KEY_WATCHED = "watched_count";
     private static final String KEY_REWARD_LIMIT = "reward_limit";
     private static final String KEY_REWARD_USED = "reward_used_count";
+    private static final String KEY_REWARD_USED_DAY = "reward_used_day";
     public static final String KEY_UNLOCKED_EPISODES = "unlocked_episodes";
     /** Episodes unlocked only after coin payment (not reward ads). */
     public static final String KEY_PAID_UNLOCKED_EPISODES = "paid_unlocked_episodes";
@@ -313,7 +314,6 @@ public class RewardAdManager {
         if (r != null) onLockUiHiddenRunnables.remove(r);
     }
 
-    private static final long EPISODE_COIN_COST = 20L;
 
     public static String buildUnlockKey(String seriesId, int episodeIndex) {
         if (seriesId == null) seriesId = "unknown_series";
@@ -322,13 +322,9 @@ public class RewardAdManager {
 
     public RewardAdManager(Context context) {
         this.context = context;
-        // Default 10 unless remotely configured in ControlPreference
+        // Ad unlocks per day: Remote Config episode_unlock.max_ad_unlocks_per_day (default 10).
         int cpLimit = ControlPreference.getWatchAdFreeVideo();
-        if (cpLimit > 0) {
-            setRewardLimit(cpLimit);
-        } else if (getRewardLimit() <= 0) {
-            setRewardLimit(10);
-        }
+        setRewardLimit(cpLimit > 0 ? cpLimit : 10);
         loadRewardAd();
     }
 
@@ -363,7 +359,15 @@ public class RewardAdManager {
         return Math.max(0, saved);
     }
 
+    private static String today() {
+        return new java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.US).format(new java.util.Date());
+    }
+
+    /** Ad unlocks used today (the counter resets every day). */
     public int getRewardUsedCount() {
+        if (!today().equals(prefs().getString(KEY_REWARD_USED_DAY, ""))) {
+            prefs().edit().putString(KEY_REWARD_USED_DAY, today()).putInt(KEY_REWARD_USED, 0).apply();
+        }
         int used = prefs().getInt(KEY_REWARD_USED, 0);
         return Math.max(0, used);
     }
@@ -374,6 +378,8 @@ public class RewardAdManager {
     }
 
     public boolean canWatchAdToUnlock() {
+        if (!ControlPreference.isWatchAdUnlockEnabled()
+                || !com.thebes.adkit.AdKit.isScreenEnabled("player")) return false;
         int limit = getRewardLimit();
         if (limit <= 0) return false;
         return getRewardUsedCount() < limit;
@@ -383,11 +389,13 @@ public class RewardAdManager {
         if (binding == null || binding.textWatchFreeVideos == null) return;
         int limit = getRewardLimit();
         int used = getRewardUsedCount();
-        if (limit <= 0 || used >= limit) {
+        if (!canWatchAdToUnlock() && used < limit) {
+            binding.textWatchFreeVideos.setVisibility(View.GONE);
+        } else if (limit <= 0 || used >= limit) {
             binding.textWatchFreeVideos.setVisibility(View.GONE);
         } else {
             binding.textWatchFreeVideos.setVisibility(View.VISIBLE);
-            binding.textWatchFreeVideos.setText("Free Unlock Attempts ( " + used + " / " + limit + " )");
+            binding.textWatchFreeVideos.setText("Free unlocks today ( " + used + " / " + limit + " )");
         }
     }
 
@@ -468,7 +476,7 @@ public class RewardAdManager {
 
         // Locked episode: unlock with coins / premium, or watch a rewarded ad (ad script
         // 601_unlock_a_reward) while the user still has free ad unlocks left.
-        boolean canWatchAd = getRewardUsedCount() < getRewardLimit();
+        boolean canWatchAd = canWatchAdToUnlock();
         if (binding.btnWatchToAds != null) {
             binding.btnWatchToAds.setVisibility(canWatchAd ? View.VISIBLE : View.GONE);
             binding.btnWatchToAds.setOnClickListener(v -> showRewardAd(player, binding, unlockKey));
@@ -505,7 +513,7 @@ public class RewardAdManager {
                     Toast.makeText(context, "Please login to unlock", Toast.LENGTH_SHORT).show();
                     return;
                 }
-                showBottomSheet((Activity) context, player, shortDetailModel, binding, unlockKey, EPISODE_COIN_COST, position);
+                showBottomSheet((Activity) context, player, shortDetailModel, binding, unlockKey, ControlPreference.getEpisodeCoinCost(), position);
             }
         });
 

@@ -94,7 +94,12 @@ open class AdKitSplashActivity : ComponentActivity(), AdKitFlowScreen {
                 AdKit.startMobileAds(this@AdKitSplashActivity) { if (cont.isActive) cont.resume(Unit) }
             }
             val newUser = !AdKit.flow.isFirstOpenDone()
-            val interKey = if (newUser) AdKeys.SPLASH_INTER else AdKeys.SPLASH_INTER_OLD
+            val ao = AdKit.appOpenSettings()
+            val interKey = when {
+                newUser -> AdKeys.SPLASH_INTER
+                ao.enabled && ao.onColdStart -> AdKeys.APP_OPEN_RESUME // returning user: app open instead of splash inter
+                else -> AdKeys.SPLASH_INTER_OLD
+            }
             AdKit.preloadInter(this@AdKitSplashActivity, interKey)
             nativeKey.value = if (newUser) AdKeys.SPLASH_NATIVE else AdKeys.SPLASH_NATIVE_OLD
             // Warm up the next screen's ads while the user is on splash.

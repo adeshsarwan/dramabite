@@ -45,6 +45,7 @@ object AdKit {
     internal val main = Handler(Looper.getMainLooper())
 
     private val placements = ConcurrentHashMap<String, Placement>()
+    private val screens = ConcurrentHashMap<String, Boolean>()
     private val mobileAdsStarted = AtomicBoolean(false)
 
     /** Remote master switch ("adkit.enabled"). */
@@ -106,9 +107,18 @@ object AdKit {
             while (keys.hasNext()) {
                 val key = keys.next()
                 val o = list.optJSONObject(key) ?: continue
-                Placement.fromJson(key, o, placements[key]?.format)?.let { placements[key] = it }
+                Placement.fromJson(key, o, placements[key] ?: config.defaultPlacements[key])?.let { placements[key] = it }
             }
         }
+        json.optJSONObject("screens")?.let { sc ->
+            screens.clear()
+            val keys = sc.keys()
+            while (keys.hasNext()) {
+                val k = keys.next()
+                screens[k] = sc.optBoolean(k, true)
+            }
+        }
+        json.optJSONObject("app_open")?.let { config.appOpen.apply(it) }
         Log.i(TAG, "remote config applied enabled=$adsEnabled test=$testMode placements=${placements.size}")
     }
 
@@ -123,6 +133,19 @@ object AdKit {
     }
 
     fun placement(key: String): Placement? = placements[key]
+
+    /** Is this screen allowed to show ads? ("adkit.screens.<name>", default true). */
+    @JvmStatic
+    fun isScreenEnabled(name: String?): Boolean = name == null || screens[name] != false
+
+    /** Screen name registered for this activity (AdKitConfig.screen), or null. */
+    @JvmStatic
+    fun screenOf(activity: Activity): String? =
+        config.screenActivities.entries.firstOrNull { it.key.isInstance(activity) }?.value
+
+    /** App open settings (Remote Config "adkit.app_open"). */
+    @JvmStatic
+    fun appOpenSettings() = config.appOpen
 
     fun allPlacements(): Map<String, Placement> = HashMap(placements)
 
@@ -140,6 +163,7 @@ object AdKit {
         if (!adsEnabled) return false
         val p = placements[key] ?: return false
         if (!p.enabled) return false
+        if (!isScreenEnabled(p.screen)) return false
         if (ids(key).isEmpty()) return false
         if (flow.isFirstOpenDone() && isPremium()) return false
         if (config.consent && !consent.canRequestAds(app)) return false

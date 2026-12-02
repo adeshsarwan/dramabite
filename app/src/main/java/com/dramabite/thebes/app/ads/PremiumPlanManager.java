@@ -51,7 +51,22 @@ public class PremiumPlanManager {
         if (isPremiumActive(context)) {
             return true;
         }
+        // Per-screen switch from Remote Config "adkit.screens" (AdKit).
+        android.app.Activity activity = findActivity(context);
+        if (activity != null && !com.thebes.adkit.AdKit.isScreenEnabled(com.thebes.adkit.AdKit.screenOf(activity))) {
+            return true;
+        }
         return !com.dramabite.thebes.app.applicationPreference.ControlPreference.getAfterLoginAdsShow();
+    }
+
+    @Nullable
+    private static android.app.Activity findActivity(@Nullable Context context) {
+        while (context != null) {
+            if (context instanceof android.app.Activity) return (android.app.Activity) context;
+            if (!(context instanceof android.content.ContextWrapper)) return null;
+            context = ((android.content.ContextWrapper) context).getBaseContext();
+        }
+        return null;
     }
 
     public static void savePremiumPurchaseToFirestore(
