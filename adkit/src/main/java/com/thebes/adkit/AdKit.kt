@@ -153,7 +153,7 @@ object AdKit {
     @JvmStatic
     fun ids(key: String): List<String> {
         val p = placements[key] ?: return emptyList()
-        if (testMode) return listOf(TestAdUnits.forFormat(p.format))
+        if (testMode) return listOf(TestAdUnits.forFormat(p.format, config.adManager))
         return p.ids
     }
 
@@ -236,6 +236,11 @@ object AdKit {
     fun isFullScreenShowing(): Boolean = fullScreen.showing
 
     // ---------------------------------------------------------------- internal
+
+    /** Ad Manager units ("/123/unit") get an AdManagerAdRequest, AdMob units a plain AdRequest. */
+    internal fun request(unitId: String): com.google.android.gms.ads.AdRequest =
+        if (unitId.startsWith("/")) com.google.android.gms.ads.admanager.AdManagerAdRequest.Builder().build()
+        else com.google.android.gms.ads.AdRequest.Builder().build()
 
     internal fun reportPaid(key: String, format: AdFormat, unitId: String, value: AdValue) {
         val info = PaidImpression(key, format.name.lowercase(), unitId, value.valueMicros, value.currencyCode, value.precisionType)

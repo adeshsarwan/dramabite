@@ -89,7 +89,7 @@ internal class FullScreenAds {
             return
         }
         val id = ids[index]
-        val request = AdRequest.Builder().build()
+        val request = AdKit.request(id)
         val next = { e: LoadAdError ->
             Log.d(tag, "$key: ${id.takeLast(10)} failed ${e.code} ${e.message}")
             loadAt(context, key, format, ids, index + 1)

@@ -97,6 +97,23 @@ object TestAdUnits {
     const val APP_OPEN = "ca-app-pub-3940256099942544/9257395921"
     const val BANNER = "ca-app-pub-3940256099942544/9214589741"
 
+    /** Google Ad Manager sample units (used when the app runs on Ad Manager, not AdMob). */
+    object AdManager {
+        const val NATIVE = "/21775744923/example/native"
+        const val INTERSTITIAL = "/21775744923/example/interstitial"
+        const val REWARDED = "/21775744923/example/rewarded"
+        const val APP_OPEN = "/21775744923/example/app-open"
+        const val BANNER = "/21775744923/example/fixed-size-banner"
+    }
+
+    fun forFormat(format: AdFormat, adManager: Boolean): String = if (adManager) when (format) {
+        AdFormat.NATIVE -> AdManager.NATIVE
+        AdFormat.INTERSTITIAL -> AdManager.INTERSTITIAL
+        AdFormat.REWARDED -> AdManager.REWARDED
+        AdFormat.APP_OPEN -> AdManager.APP_OPEN
+        AdFormat.BANNER -> AdManager.BANNER
+    } else forFormat(format)
+
     fun forFormat(format: AdFormat): String = when (format) {
         AdFormat.NATIVE -> NATIVE
         AdFormat.INTERSTITIAL -> INTERSTITIAL

@@ -108,7 +108,7 @@ internal class NativeAds {
             })
             .withNativeAdOptions(options)
             .build()
-            .loadAd(AdRequest.Builder().build())
+            .loadAd(AdKit.request(id))
     }
 
     private fun flush(s: Slot) {

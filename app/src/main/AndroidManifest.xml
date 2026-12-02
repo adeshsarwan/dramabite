@@ -185,10 +185,10 @@
             android:name="android.adservices.AD_SERVICES_CONFIG"
             android:resource="@xml/gma_ad_services_config"
             tools:replace="android:resource" />
-        <!-- AdMob App ID: Google test app for the demo. Replace with the media buyer's App ID before release. -->
+        <!-- Google Ad Manager app (media buyer's network 23353868385); no AdMob App ID. -->
         <meta-data
-            android:name="com.google.android.gms.ads.APPLICATION_ID"
-            android:value="ca-app-pub-3940256099942544~3347511713" />
+            android:name="com.google.android.gms.ads.AD_MANAGER_APP"
+            android:value="true" />
         <meta-data
             android:name="com.facebook.sdk.ApplicationId"
             android:value="@string/facebook_app_id" />

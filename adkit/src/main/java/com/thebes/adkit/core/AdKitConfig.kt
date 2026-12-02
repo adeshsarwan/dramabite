@@ -16,6 +16,12 @@ class AdKitConfig internal constructor() {
     var languageActivity: Class<out Activity>? = null
     var onboardingActivity: Class<out Activity>? = null
 
+    /**
+     * Ad units are Google Ad Manager units ("/network/unit"): test mode then uses Ad Manager
+     * sample units, and the manifest declares AD_MANAGER_APP instead of an AdMob App ID.
+     */
+    var adManager: Boolean = false
+
     /** Ask for UMP consent (GDPR/US states) on splash before any ad request. */
     var consent: Boolean = true
 

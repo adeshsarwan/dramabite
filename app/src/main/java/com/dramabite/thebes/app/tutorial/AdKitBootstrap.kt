@@ -47,6 +47,7 @@ object AdKitBootstrap {
             appOpenExcluded += OtpReceiveScreen::class.java
 
             fullScreenCooldownSec = 20
+            adManager = true // Shreyansh's units are Google Ad Manager (/23353868385/...)
 
             // Default placements (ids empty → filled by RC, or by test mode).
             placement(AdKeys.SPLASH_NATIVE, AdFormat.NATIVE, style = NativeStyle.MEDIUM, screen = "splash")

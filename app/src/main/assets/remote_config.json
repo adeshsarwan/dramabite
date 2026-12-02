@@ -305,89 +305,125 @@
       "splash_native": {
         "format": "native",
         "style": "medium",
-        "ids": []
+        "ids": [
+          "/23353868385/shortdrama-NATIVE-1"
+        ]
       },
       "splash_native_old": {
         "format": "native",
         "style": "medium",
-        "ids": []
+        "ids": [
+          "/23353868385/shortdrama-NATIVE-1"
+        ]
       },
       "splash_inter": {
         "format": "inter",
-        "ids": [],
+        "ids": [
+          "/23353868385/shortdrama-INTER-1"
+        ],
         "timeout_ms": 5000
       },
       "splash_inter_old": {
         "format": "inter",
-        "ids": [],
+        "ids": [
+          "/23353868385/shortdrama-INTER-1"
+        ],
         "timeout_ms": 4000
       },
       "lfo1_native": {
         "format": "native",
         "style": "medium",
-        "ids": []
+        "ids": [
+          "/23353868385/shortdrama-NATIVE-1"
+        ]
       },
       "lfo2_native": {
         "format": "native",
         "style": "medium",
-        "ids": []
+        "ids": [
+          "/23353868385/shortdrama-NATIVE-1"
+        ]
       },
       "onb1_native": {
         "format": "native",
         "style": "small",
-        "ids": []
+        "ids": [
+          "/23353868385/shortdrama-NATIVE-1"
+        ]
       },
       "onb_full_native": {
         "format": "native",
         "style": "full",
-        "ids": []
+        "ids": [
+          "/23353868385/shortdrama-NATIVE-1"
+        ]
       },
       "onb4_native": {
         "format": "native",
         "style": "small",
-        "ids": []
+        "ids": [
+          "/23353868385/shortdrama-NATIVE-1"
+        ]
       },
       "inter_onboard": {
         "format": "inter",
-        "ids": [],
+        "ids": [
+          "/23353868385/shortdrama-INTER-1"
+        ],
         "timeout_ms": 5000
       },
       "app_open_resume": {
         "format": "app_open",
-        "ids": [],
+        "ids": [
+          "/23353868385/shortdrama-APPOPEN-1"
+        ],
         "interval_sec": 60
       },
       "home_native": {
         "format": "native",
         "style": "medium",
-        "ids": []
+        "ids": [
+          "/23353868385/shortdrama-NATIVE-1"
+        ]
       },
       "home_native_small": {
         "format": "native",
         "style": "small",
-        "ids": []
+        "ids": [
+          "/23353868385/shortdrama-NATIVE-1"
+        ]
       },
       "inter_general": {
         "format": "inter",
-        "ids": []
+        "ids": [
+          "/23353868385/shortdrama-INTER-1"
+        ]
       },
       "inter_reels": {
         "format": "inter",
-        "ids": []
+        "ids": [
+          "/23353868385/shortdrama-INTER-1"
+        ]
       },
       "rewarded_unlock": {
         "format": "rewarded",
-        "ids": [],
+        "ids": [
+          "/23353868385/shortdrama-REWARD-1"
+        ],
         "timeout_ms": 10000
       },
       "banner": {
         "format": "banner",
-        "ids": []
+        "ids": [
+          "/23353868385/shortdrama-BANNER-1"
+        ]
       },
       "welcome_native": {
         "format": "native",
         "style": "large",
-        "ids": []
+        "ids": [
+          "/23353868385/shortdrama-NATIVE-1"
+        ]
       }
     }
   },
