@@ -36,6 +36,7 @@ public class ControllerApplication extends Application {
         }
 
         // In-house ads SDK (AdKit): placements, consent and the first-open flow
+        com.dramabite.thebes.app.analytics.AppAnalytics.init(this);
         AdKitBootstrap.init(this);
     }
 

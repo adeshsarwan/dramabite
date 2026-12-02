@@ -8,6 +8,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.content.ContextCompat
 import androidx.core.os.LocaleListCompat
+import com.dramabite.thebes.app.analytics.AppAnalytics
 import com.dramabite.thebes.app.applicationPreference.ControlPreference
 import com.thebes.adkit.flow.AdKitLanguageActivity
 import com.thebes.adkit.flow.AdKitOnboardingActivity
@@ -49,12 +50,19 @@ class AppLanguageActivity : AdKitLanguageActivity() {
         ControlPreference.setLanguage(shortCode)
         ControlPreference.setLanguageScreen(true)
         AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(shortCode))
+        AppAnalytics.languageSelected(shortCode)
     }
 }
 
 /** Onboarding: mark host first-open prefs (login is optional, from Home/Profile). */
 class AppOnboardingActivity : AdKitOnboardingActivity() {
+    override fun onCreate(savedInstanceState: android.os.Bundle?) {
+        super.onCreate(savedInstanceState)
+        if (savedInstanceState == null) AppAnalytics.tutorialBegin()
+    }
+
     override fun onOnboardingFinished() {
+        AppAnalytics.tutorialComplete()
         ControlPreference.setSdkOnboardingScreen(true)
         ControlPreference.setLoginScreen(true)
     }

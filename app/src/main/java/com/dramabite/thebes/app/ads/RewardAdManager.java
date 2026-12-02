@@ -785,6 +785,7 @@ public class RewardAdManager {
                     public void onSuccess(long newBalance) {
                         saveConsumptionRecord(unlockKey, shortDetailModel, episodeIndex, episodeCost);
                         markEpisodeUnlocked(unlockKey);
+                        com.dramabite.thebes.app.analytics.AppAnalytics.unlockEpisodeByKey(unlockKey, "coins", episodeCost);
                         adShowing = false;
                         notifyLockUiHidden();
                         if (reelBinding != null) {
@@ -1156,6 +1157,7 @@ public class RewardAdManager {
             // Rewarded ad watched to the end: unlock this episode and resume playback.
             incrementRewardUsed();
             markEpisodeUnlocked(unlockKey);
+            com.dramabite.thebes.app.analytics.AppAnalytics.unlockEpisodeByKey(unlockKey, "ad", 0L);
             adShowing = false;
             notifyLockUiHidden();
             if (binding != null) {

@@ -410,6 +410,9 @@ public final class FullReelsAdapter extends RecyclerView.Adapter<FullReelsAdapte
                         }
                     }
 
+                    com.dramabite.thebes.app.analytics.AppAnalytics.episodePlay(
+                            shortDetailModels != null && !shortDetailModels.isEmpty() ? shortDetailModels.get(0).getId() : null,
+                            position);
                     newPlayer.setPlayWhenReady(true);
                     if (!newPlayer.isPlaying()) {
                         newPlayer.play();

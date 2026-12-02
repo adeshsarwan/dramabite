@@ -341,6 +341,7 @@ public class OtpReceiveScreen extends BaseOtherActivity {
             String photoUrl,
             String provider
     ) {
+        com.dramabite.thebes.app.analytics.AppAnalytics.login(uid, provider, false);
         Map<String, Object> map = new HashMap<>();
         map.put("firstName", firstName);
         map.put("lastName", lastName);

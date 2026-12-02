@@ -124,6 +124,7 @@ public class HomeScreenActivity extends BaseOtherActivity implements MyListFragm
         binding.linearHomeButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
+                com.dramabite.thebes.app.analytics.AppAnalytics.screen("home");
                 binding.imgIcon1.setImageDrawable(getResources().getDrawable(R.drawable.image_home_select));
                 binding.imgIcon2.setImageDrawable(getResources().getDrawable(R.drawable.image_for_you_unselect));
                 binding.imgIcon3.setImageDrawable(getResources().getDrawable(R.drawable.image_my_list_unselect));
@@ -146,6 +147,7 @@ public class HomeScreenActivity extends BaseOtherActivity implements MyListFragm
         binding.linearForYouButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
+                com.dramabite.thebes.app.analytics.AppAnalytics.screen("for_you");
                 binding.imgIcon1.setImageDrawable(getResources().getDrawable(R.drawable.image_home_unselect));
                 binding.imgIcon2.setImageDrawable(getResources().getDrawable(R.drawable.image_for_you_select));
                 binding.imgIcon3.setImageDrawable(getResources().getDrawable(R.drawable.image_my_list_unselect));
@@ -166,6 +168,7 @@ public class HomeScreenActivity extends BaseOtherActivity implements MyListFragm
         binding.linearMyListButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
+                com.dramabite.thebes.app.analytics.AppAnalytics.screen("my_list");
                 binding.imgIcon1.setImageDrawable(getResources().getDrawable(R.drawable.image_home_unselect));
                 binding.imgIcon2.setImageDrawable(getResources().getDrawable(R.drawable.image_for_you_unselect));
                 binding.imgIcon3.setImageDrawable(getResources().getDrawable(R.drawable.image_my_list_select));
@@ -186,6 +189,7 @@ public class HomeScreenActivity extends BaseOtherActivity implements MyListFragm
         binding.linearProfileButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
+                com.dramabite.thebes.app.analytics.AppAnalytics.screen("profile");
                 binding.imgIcon1.setImageDrawable(getResources().getDrawable(R.drawable.image_home_unselect));
                 binding.imgIcon2.setImageDrawable(getResources().getDrawable(R.drawable.image_for_you_unselect));
                 binding.imgIcon3.setImageDrawable(getResources().getDrawable(R.drawable.image_my_list_unselect));

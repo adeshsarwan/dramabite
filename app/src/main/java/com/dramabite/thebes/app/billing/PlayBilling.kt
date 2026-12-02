@@ -1,5 +1,6 @@
 package com.dramabite.thebes.app.billing
 
+import com.dramabite.thebes.app.analytics.AppAnalytics
 import android.app.Activity
 import android.content.Context
 import android.os.Handler
@@ -191,6 +192,13 @@ object PlayBilling {
         return micros / 1_000_000.0
     }
 
+    /** Play price currency (ISO 4217) for [purchaseType], or null if unknown. */
+    @JvmStatic
+    fun priceCurrency(purchaseType: Int): String? {
+        val id = productIdFor(purchaseType) ?: return null
+        return details[id]?.oneTimePurchaseOfferDetails?.priceCurrencyCode
+    }
+
     /** Opens the Google Play purchase sheet for [purchaseType]. */
     @JvmStatic
     fun purchase(activity: Activity, purchaseType: Int, listener: Listener) {
@@ -202,6 +210,7 @@ object PlayBilling {
             if (client?.isReady == true) loadProducts()
             return
         }
+        AppAnalytics.beginCheckout(productId ?: "", priceAmount(purchaseType), priceCurrency(purchaseType))
         val uid = FirebaseAuth.getInstance().uid
         activeListener = listener
         activePurchaseType = purchaseType
@@ -227,6 +236,7 @@ object PlayBilling {
                     consume(purchase)
                     return
                 }
+                AppAnalytics.purchase(productId, purchase.orderId, priceAmount(type), priceCurrency(type))
                 if (listener != null && type == activePurchaseType) {
                     post { listener.onPurchased(type) }
                     clearActive()
