@@ -53,7 +53,7 @@ object AdKit {
         private set
 
     /** Remote test switch ("adkit.test_mode"): every placement uses Google's sample units. */
-    @Volatile var testMode: Boolean = true
+    @Volatile var testMode: Boolean = false
         private set
 
     @Volatile internal var fullScreenCooldownMs: Long = 20_000

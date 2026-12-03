@@ -1,179 +1,179 @@
 {
-  "test_id": true,
+  "test_id": false,
   "publisher_ad_units_manage": {
     "publisher_AppOpen_Ad_Id": [
-      "ca-app-pub-3940256099942544/9257395921"
+      "/23353868385/shortdrama-APPOPEN-1"
     ],
     "publisher_Native_Ad_Id": [
-      "ca-app-pub-3940256099942544/2247696110"
+      "/23353868385/shortdrama-NATIVE-1"
     ],
     "publisher_Interstitial_Ad_Id": [
-      "ca-app-pub-3940256099942544/1033173712"
+      "/23353868385/shortdrama-INTER-1"
     ],
     "publisher_Banner_Ad_Id": [
-      "ca-app-pub-3940256099942544/9214589741"
+      "/23353868385/shortdrama-BANNER-1"
     ],
     "publisher_Reward_Ad_Id": [
-      "ca-app-pub-3940256099942544/5224354917"
+      "/23353868385/shortdrama-REWARD-1"
     ],
     "splash_native": [
-      "ca-app-pub-3940256099942544/2247696110",
-      "ca-app-pub-3940256099942544/2247696110"
+      "/23353868385/shortdrama-NATIVE-1",
+      "/23353868385/shortdrama-NATIVE-1"
     ],
     "splash_native_old": [
-      "ca-app-pub-3940256099942544/2247696110",
-      "ca-app-pub-3940256099942544/2247696110"
+      "/23353868385/shortdrama-NATIVE-1",
+      "/23353868385/shortdrama-NATIVE-1"
     ],
     "splash_inter": [
-      "ca-app-pub-3940256099942544/1033173712",
-      "ca-app-pub-3940256099942544/1033173712"
+      "/23353868385/shortdrama-INTER-1",
+      "/23353868385/shortdrama-INTER-1"
     ],
     "splash_inter_old": [
-      "ca-app-pub-3940256099942544/1033173712",
-      "ca-app-pub-3940256099942544/1033173712"
+      "/23353868385/shortdrama-INTER-1",
+      "/23353868385/shortdrama-INTER-1"
     ],
     "lfo1_native": [
-      "ca-app-pub-3940256099942544/2247696110"
+      "/23353868385/shortdrama-NATIVE-1"
     ],
     "lfo1_native_2": [
-      "ca-app-pub-3940256099942544/2247696110"
+      "/23353868385/shortdrama-NATIVE-1"
     ],
     "lfo2_native": [
-      "ca-app-pub-3940256099942544/2247696110",
-      "ca-app-pub-3940256099942544/2247696110",
-      "ca-app-pub-3940256099942544/2247696110"
+      "/23353868385/shortdrama-NATIVE-1",
+      "/23353868385/shortdrama-NATIVE-1",
+      "/23353868385/shortdrama-NATIVE-1"
     ],
     "lfo2_native_2": [
-      "ca-app-pub-3940256099942544/2247696110"
+      "/23353868385/shortdrama-NATIVE-1"
     ],
     "lfo2_native_3": [
-      "ca-app-pub-3940256099942544/2247696110"
+      "/23353868385/shortdrama-NATIVE-1"
     ],
     "onboard_1_native": [
-      "ca-app-pub-3940256099942544/2247696110",
-      "ca-app-pub-3940256099942544/2247696110"
+      "/23353868385/shortdrama-NATIVE-1",
+      "/23353868385/shortdrama-NATIVE-1"
     ],
     "onboard_1_native_2": [
-      "ca-app-pub-3940256099942544/2247696110"
+      "/23353868385/shortdrama-NATIVE-1"
     ],
     "onboard_2_native": [
-      "ca-app-pub-3940256099942544/2247696110"
+      "/23353868385/shortdrama-NATIVE-1"
     ],
     "onboard_2_native_2": [
-      "ca-app-pub-3940256099942544/2247696110"
+      "/23353868385/shortdrama-NATIVE-1"
     ],
     "onboard_3_native": [
-      "ca-app-pub-3940256099942544/2247696110"
+      "/23353868385/shortdrama-NATIVE-1"
     ],
     "onboard_3_native_2": [
-      "ca-app-pub-3940256099942544/2247696110"
+      "/23353868385/shortdrama-NATIVE-1"
     ],
     "onboard_3_native_3": [
-      "ca-app-pub-3940256099942544/2247696110"
+      "/23353868385/shortdrama-NATIVE-1"
     ],
     "onboard_4_native": [
-      "ca-app-pub-3940256099942544/2247696110",
-      "ca-app-pub-3940256099942544/2247696110"
+      "/23353868385/shortdrama-NATIVE-1",
+      "/23353868385/shortdrama-NATIVE-1"
     ],
     "onboard_4_native_2": [
-      "ca-app-pub-3940256099942544/2247696110"
+      "/23353868385/shortdrama-NATIVE-1"
     ],
     "inter_onboard": [
-      "ca-app-pub-3940256099942544/1033173712",
-      "ca-app-pub-3940256099942544/1033173712"
+      "/23353868385/shortdrama-INTER-1",
+      "/23353868385/shortdrama-INTER-1"
     ],
     "splash_ads_show_type": "Inter",
     "home_native_col": [
-      "ca-app-pub-3940256099942544/2247696110"
+      "/23353868385/shortdrama-NATIVE-1"
     ],
     "home_new_native_ads_positions": 5,
     "home_ranking_native_ads_position": 5
   },
   "publisher_ad_units_manage_test": {
     "publisher_AppOpen_Ad_Id": [
-      "ca-app-pub-3940256099942544/9257395921"
+      "/23353868385/shortdrama-APPOPEN-1"
     ],
     "publisher_Native_Ad_Id": [
-      "ca-app-pub-3940256099942544/2247696110"
+      "/23353868385/shortdrama-NATIVE-1"
     ],
     "publisher_Interstitial_Ad_Id": [
-      "ca-app-pub-3940256099942544/1033173712"
+      "/23353868385/shortdrama-INTER-1"
     ],
     "publisher_Banner_Ad_Id": [
-      "ca-app-pub-3940256099942544/9214589741"
+      "/23353868385/shortdrama-BANNER-1"
     ],
     "publisher_Reward_Ad_Id": [
-      "ca-app-pub-3940256099942544/5224354917"
+      "/23353868385/shortdrama-REWARD-1"
     ],
     "splash_native": [
-      "ca-app-pub-3940256099942544/2247696110",
-      "ca-app-pub-3940256099942544/2247696110"
+      "/23353868385/shortdrama-NATIVE-1",
+      "/23353868385/shortdrama-NATIVE-1"
     ],
     "splash_native_old": [
-      "ca-app-pub-3940256099942544/2247696110",
-      "ca-app-pub-3940256099942544/2247696110"
+      "/23353868385/shortdrama-NATIVE-1",
+      "/23353868385/shortdrama-NATIVE-1"
     ],
     "splash_inter": [
-      "ca-app-pub-3940256099942544/1033173712",
-      "ca-app-pub-3940256099942544/1033173712"
+      "/23353868385/shortdrama-INTER-1",
+      "/23353868385/shortdrama-INTER-1"
     ],
     "splash_inter_old": [
-      "ca-app-pub-3940256099942544/1033173712",
-      "ca-app-pub-3940256099942544/1033173712"
+      "/23353868385/shortdrama-INTER-1",
+      "/23353868385/shortdrama-INTER-1"
     ],
     "lfo1_native": [
-      "ca-app-pub-3940256099942544/2247696110"
+      "/23353868385/shortdrama-NATIVE-1"
     ],
     "lfo1_native_2": [
-      "ca-app-pub-3940256099942544/2247696110"
+      "/23353868385/shortdrama-NATIVE-1"
     ],
     "lfo2_native": [
-      "ca-app-pub-3940256099942544/2247696110",
-      "ca-app-pub-3940256099942544/2247696110",
-      "ca-app-pub-3940256099942544/2247696110"
+      "/23353868385/shortdrama-NATIVE-1",
+      "/23353868385/shortdrama-NATIVE-1",
+      "/23353868385/shortdrama-NATIVE-1"
     ],
     "lfo2_native_2": [
-      "ca-app-pub-3940256099942544/2247696110"
+      "/23353868385/shortdrama-NATIVE-1"
     ],
     "lfo2_native_3": [
-      "ca-app-pub-3940256099942544/2247696110"
+      "/23353868385/shortdrama-NATIVE-1"
     ],
     "onboard_1_native": [
-      "ca-app-pub-3940256099942544/2247696110",
-      "ca-app-pub-3940256099942544/2247696110"
+      "/23353868385/shortdrama-NATIVE-1",
+      "/23353868385/shortdrama-NATIVE-1"
     ],
     "onboard_1_native_2": [
-      "ca-app-pub-3940256099942544/2247696110"
+      "/23353868385/shortdrama-NATIVE-1"
     ],
     "onboard_2_native": [
-      "ca-app-pub-3940256099942544/2247696110"
+      "/23353868385/shortdrama-NATIVE-1"
     ],
     "onboard_2_native_2": [
-      "ca-app-pub-3940256099942544/2247696110"
+      "/23353868385/shortdrama-NATIVE-1"
     ],
     "onboard_3_native": [
-      "ca-app-pub-3940256099942544/2247696110"
+      "/23353868385/shortdrama-NATIVE-1"
     ],
     "onboard_3_native_2": [
-      "ca-app-pub-3940256099942544/2247696110"
+      "/23353868385/shortdrama-NATIVE-1"
     ],
     "onboard_3_native_3": [
-      "ca-app-pub-3940256099942544/2247696110"
+      "/23353868385/shortdrama-NATIVE-1"
     ],
     "onboard_4_native": [
-      "ca-app-pub-3940256099942544/2247696110",
-      "ca-app-pub-3940256099942544/2247696110"
+      "/23353868385/shortdrama-NATIVE-1",
+      "/23353868385/shortdrama-NATIVE-1"
     ],
     "onboard_4_native_2": [
-      "ca-app-pub-3940256099942544/2247696110"
+      "/23353868385/shortdrama-NATIVE-1"
     ],
     "inter_onboard": [
-      "ca-app-pub-3940256099942544/1033173712",
-      "ca-app-pub-3940256099942544/1033173712"
+      "/23353868385/shortdrama-INTER-1",
+      "/23353868385/shortdrama-INTER-1"
     ],
     "splash_ads_show_type": "Inter",
     "home_native_col": [
-      "ca-app-pub-3940256099942544/2247696110"
+      "/23353868385/shortdrama-NATIVE-1"
     ],
     "home_new_native_ads_positions": 5,
     "home_ranking_native_ads_position": 5
@@ -272,7 +272,7 @@
   },
   "adkit": {
     "enabled": true,
-    "test_mode": true,
+    "test_mode": false,
     "cooldown_sec": 20,
     "screens": {
       "splash": true,
