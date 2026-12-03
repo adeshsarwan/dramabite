@@ -1,0 +1,76 @@
+name: Diag - launch release on emulator
+
+on:
+  push:
+    branches: ["diag/**"]
+
+permissions:
+  contents: write
+
+jobs:
+  launch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        api: [30, 34]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Build signed release APK
+        env:
+          GPR_USER: ${{ secrets.GPR_USER }}
+          GPR_TOKEN: ${{ secrets.GPR_TOKEN }}
+          JKS_B64: ${{ secrets.RELEASE_JKS_DRAMASNACK }}
+          KS_PROPS: ${{ secrets.RELEASE_PROPS_DRAMASNACK }}
+        run: |
+          printf 'gpr.user=%s\ngpr.token=%s\n' "$GPR_USER" "$GPR_TOKEN" > local.properties
+          printf '%s\n' "$KS_PROPS" > keystore.properties
+          store=$(grep '^storeFile=' keystore.properties | cut -d= -f2-)
+          mkdir -p "$(dirname "$store")"
+          echo "$JKS_B64" | base64 -d > "$store"
+          chmod +x gradlew
+          ./gradlew assembleRelease
+          cp app/build/outputs/apk/release/*.apk /tmp/app.apk
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Launch on emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ matrix.api }}
+          target: google_apis
+          arch: x86_64
+          profile: pixel_2
+          disable-animations: true
+          script: |
+            mkdir -p /tmp/diag
+            adb install -r /tmp/app.apk
+            adb logcat -c
+            adb shell monkey -p com.dramasnack.thebes.app -c android.intent.category.LAUNCHER 1
+            sleep 45
+            adb logcat -d > /tmp/diag/logcat_full.txt || true
+            adb logcat -d -b crash > /tmp/diag/crash.txt || true
+            adb shell pidof com.dramasnack.thebes.app > /tmp/diag/pid.txt || echo "NOT RUNNING" > /tmp/diag/pid.txt
+            adb shell dumpsys activity activities | grep -i "mResumedActivity\|topResumedActivity" > /tmp/diag/top.txt || true
+      - name: Publish results to diag-results branch
+        if: always()
+        run: |
+          mkdir -p /tmp/diag
+          grep -iE "AndroidRuntime|FATAL|DEBUG  |libc |dramasnack|AdKit|HostRemoteConfig|Ads|chromium|crash" /tmp/diag/logcat_full.txt 2>/dev/null | tail -800 > /tmp/diag/filtered.txt || true
+          git config user.name ci && git config user.email ci@users.noreply.github.com
+          git fetch origin diag-results || true
+          git checkout -B diag-results origin/diag-results 2>/dev/null || git checkout --orphan diag-results
+          git rm -rq . 2>/dev/null || true
+          mkdir -p api${{ matrix.api }}
+          cp /tmp/diag/*.txt api${{ matrix.api }}/ 2>/dev/null || true
+          git add api${{ matrix.api }}
+          git commit -qm "diag api${{ matrix.api }} ${GITHUB_SHA::7}" || true
+          for i in 1 2 3; do git pull -q --rebase origin diag-results 2>/dev/null; git push -q origin HEAD:diag-results && break; sleep 5; done
