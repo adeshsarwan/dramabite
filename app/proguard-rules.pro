@@ -163,3 +163,7 @@
 
 
 
+
+# WorkManager / Room: Room instantiates <Db>_Impl by reflection.
+-keep class * extends androidx.room.RoomDatabase { <init>(); }
+-keep class androidx.work.impl.WorkDatabase_Impl { *; }
