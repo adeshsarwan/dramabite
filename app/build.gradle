@@ -24,6 +24,18 @@ android {
         versionName "1.0.5"
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+
+        // Ad Manager App ID (Ad Manager -> Inventory -> Apps). The Mobile Ads SDK crashes
+        // the app at launch ("Missing application ID") without it, so release builds fail fast.
+        def gmaAppId = (project.findProperty("GMA_APP_ID") ?: "").toString().trim()
+        manifestPlaceholders = [gmaAppId: gmaAppId]
+        if (!(gmaAppId ==~ /ca-app-pub-\d{16}~\d{10}/)) {
+            gradle.taskGraph.whenReady { graph ->
+                if (graph.allTasks.any { it.name.toLowerCase().contains("release") }) {
+                    throw new GradleException("GMA_APP_ID missing/invalid in gradle.properties: '${gmaAppId}'")
+                }
+            }
+        }
     }
 
     // Signing secrets live in keystore.properties + the .jks file, both git-ignored.
