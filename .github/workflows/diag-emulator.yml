@@ -60,17 +60,11 @@ jobs:
             adb logcat -d -b crash > /tmp/diag/crash.txt || true
             adb shell pidof com.dramasnack.thebes.app > /tmp/diag/pid.txt || echo "NOT RUNNING" > /tmp/diag/pid.txt
             adb shell dumpsys activity activities | grep -i "mResumedActivity\|topResumedActivity" > /tmp/diag/top.txt || true
-      - name: Publish results to diag-results branch
+      - name: Print results
         if: always()
         run: |
-          mkdir -p /tmp/diag
-          grep -iE "AndroidRuntime|FATAL|DEBUG  |libc |dramasnack|AdKit|HostRemoteConfig|Ads|chromium|crash" /tmp/diag/logcat_full.txt 2>/dev/null | tail -800 > /tmp/diag/filtered.txt || true
-          git config user.name ci && git config user.email ci@users.noreply.github.com
-          git fetch origin diag-results || true
-          git checkout -B diag-results origin/diag-results 2>/dev/null || git checkout --orphan diag-results
-          git rm -rq . 2>/dev/null || true
-          mkdir -p api${{ matrix.api }}
-          cp /tmp/diag/*.txt api${{ matrix.api }}/ 2>/dev/null || true
-          git add api${{ matrix.api }}
-          git commit -qm "diag api${{ matrix.api }} ${GITHUB_SHA::7}" || true
-          for i in 1 2 3; do git pull -q --rebase origin diag-results 2>/dev/null; git push -q origin HEAD:diag-results && break; sleep 5; done
+          for f in pid top crash; do echo "===== $f"; cat /tmp/diag/$f.txt 2>/dev/null || echo missing; done
+          echo "===== fatal / native"
+          grep -nE "FATAL|AndroidRuntime|Abort message|signal [0-9]+ \(SIG|backtrace:|#[0-9]{2} pc|Caused by|Process: com.dramasnack|has died|ANR in" /tmp/diag/logcat_full.txt | head -200 || true
+          echo "===== app log"
+          grep -nE "AdKit|AppSplash|HostRemoteConfig|AppAnalytics|dramasnack" /tmp/diag/logcat_full.txt | head -150 || true
