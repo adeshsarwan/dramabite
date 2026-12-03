@@ -42,6 +42,7 @@ import kotlinx.coroutines.async
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.suspendCancellableCoroutine
+import kotlinx.coroutines.withTimeoutOrNull
 import kotlin.coroutines.resume
 
 /**
@@ -89,13 +90,19 @@ open class AdKitSplashActivity : ComponentActivity(), AdKitFlowScreen {
         lifecycleScope.launch {
             // Config, consent and the Mobile Ads SDK start in parallel (they used to run one
             // after another and kept users on splash for 10+ seconds).
-            val config = async { onLoadConfig() }
-            suspendCancellableCoroutine { cont ->
-                AdKit.consent.gather(this@AdKitSplashActivity) { if (cont.isActive) cont.resume(Unit) }
+            // Every step is capped so a slow or broken device (old Play services / WebView,
+            // no network) can never keep the user on splash forever.
+            val config = async { withTimeoutOrNull(CONFIG_TIMEOUT_MS) { onLoadConfig() } }
+            withTimeoutOrNull(CONSENT_TIMEOUT_MS) {
+                suspendCancellableCoroutine { cont ->
+                    AdKit.consent.gather(this@AdKitSplashActivity) { if (cont.isActive) cont.resume(Unit) }
+                }
             }
             val ads = async {
-                suspendCancellableCoroutine { cont ->
-                    AdKit.startMobileAds(this@AdKitSplashActivity) { if (cont.isActive) cont.resume(Unit) }
+                withTimeoutOrNull(ADS_INIT_TIMEOUT_MS) {
+                    suspendCancellableCoroutine { cont ->
+                        AdKit.startMobileAds(this@AdKitSplashActivity) { if (cont.isActive) cont.resume(Unit) }
+                    }
                 }
             }
             config.await()
@@ -115,11 +122,28 @@ open class AdKitSplashActivity : ComponentActivity(), AdKitFlowScreen {
             } else if (!AdKit.prefs.onboardingDone) {
                 AdKit.preloadNative(this@AdKitSplashActivity, AdKeys.ONB1_NATIVE)
             }
-            onAfterConsent()
+            withTimeoutOrNull(PERMISSION_TIMEOUT_MS) { onAfterConsent() }
             val left = minSplashMs - (SystemClock.elapsedRealtime() - t0)
             if (left > 0) delay(left)
-            AdKit.showInterWaiting(this@AdKitSplashActivity, interKey) { goNext() }
+            var moved = false
+            val go = { if (!moved) { moved = true; goNext() } }
+            // Safety net: leave splash even if the inter never calls back.
+            AdKit.main.postDelayed({ if (!AdKit.isFullScreenShowing()) go() }, INTER_HARD_CAP_MS)
+            try {
+                AdKit.showInterWaiting(this@AdKitSplashActivity, interKey) { go() }
+            } catch (e: Exception) {
+                android.util.Log.e("AdKitSplash", "splash inter failed", e)
+                go()
+            }
         }
+    }
+
+    private companion object {
+        const val CONFIG_TIMEOUT_MS = 8_000L
+        const val CONSENT_TIMEOUT_MS = 15_000L
+        const val ADS_INIT_TIMEOUT_MS = 5_000L
+        const val PERMISSION_TIMEOUT_MS = 30_000L
+        const val INTER_HARD_CAP_MS = 12_000L
     }
 
     private fun goNext() {
