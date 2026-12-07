@@ -4,6 +4,7 @@ Auth: Application Default Credentials (google-github-actions/auth sets them up k
 The service account must be invited in Play Console with release rights for the app.
 """
 import argparse
+import socket
 import sys
 
 import google.auth
@@ -22,14 +23,20 @@ def main() -> int:
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args()
 
+    socket.setdefaulttimeout(600)  # AAB is ~50 MB; the 60 s default times out
     creds, _ = google.auth.default(scopes=[SCOPE])
     edits = build("androidpublisher", "v3", credentials=creds, cache_discovery=False).edits()
 
     edit_id = edits.insert(packageName=a.package, body={}).execute()["id"]
     print(f"edit {edit_id} opened for {a.package}")
     try:
-        media = MediaFileUpload(a.aab, mimetype="application/octet-stream", resumable=True)
-        bundle = edits.bundles().upload(packageName=a.package, editId=edit_id, media_body=media).execute()
+        media = MediaFileUpload(a.aab, mimetype="application/octet-stream", resumable=True, chunksize=8 * 1024 * 1024)
+        req = edits.bundles().upload(packageName=a.package, editId=edit_id, media_body=media)
+        bundle = None
+        while bundle is None:
+            status, bundle = req.next_chunk(num_retries=5)
+            if status:
+                print(f"  upload {int(status.progress() * 100)}%")
         vc = str(bundle["versionCode"])
         print(f"uploaded AAB, versionCode {vc}")
         edits.tracks().update(
