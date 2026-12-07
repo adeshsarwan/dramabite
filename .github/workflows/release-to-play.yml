@@ -1,0 +1,80 @@
+name: Release to Play
+
+# Manual button, after the Firebase testers approve a build.
+# Takes the signed AAB from an "Android release (signed AAB) + Firebase QA" run
+# (the latest successful one on this branch unless you give a run id) and uploads it
+# to Google Play for com.dramabite.thebes.app.
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "Build run id to release (empty = latest successful build on this branch)"
+        required: false
+      track:
+        description: "Play track"
+        type: choice
+        options: [production, internal]
+        default: production
+      release_notes:
+        description: "What's new (en-US) shown on Play"
+        required: false
+        default: "Bug fixes and improvements."
+      dry_run:
+        description: "Only check: validate the upload, do not release"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  actions: read
+  id-token: write
+
+env:
+  GCP_WIF_PROVIDER: projects/461840726368/locations/global/workloadIdentityPools/github/providers/dramabite-repo
+  GCP_SERVICE_ACCOUNT: github-release@dramabite-4a73d.iam.gserviceaccount.com
+  PACKAGE_NAME: com.dramabite.thebes.app
+
+jobs:
+  play:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Pick the build to release
+        id: run
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ github.event.inputs.run_id }}
+        run: |
+          if [ -z "$RUN_ID" ]; then
+            RUN_ID=$(gh run list -R "$GITHUB_REPOSITORY" --workflow android-release.yml \
+              --branch "$GITHUB_REF_NAME" --status success --limit 1 --json databaseId -q '.[0].databaseId')
+          fi
+          [ -n "$RUN_ID" ] || { echo "::error::No successful build found"; exit 1; }
+          echo "Releasing the AAB from run $RUN_ID"
+          echo "id=$RUN_ID" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: release-aab
+          path: aab
+          run-id: ${{ steps.run.outputs.id }}
+          github-token: ${{ github.token }}
+
+      - name: Google sign-in (keyless)
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ env.GCP_WIF_PROVIDER }}
+          service_account: ${{ env.GCP_SERVICE_ACCOUNT }}
+
+      - name: Upload to Google Play
+        env:
+          TRACK: ${{ github.event.inputs.track }}
+          NOTES: ${{ github.event.inputs.release_notes }}
+          DRY_RUN: ${{ github.event.inputs.dry_run }}
+        run: |
+          pip install --quiet google-api-python-client google-auth
+          python3 tools/play_upload.py "$PACKAGE_NAME" "$(ls aab/*.aab | head -1)" \
+            --track "$TRACK" --notes "$NOTES" $( [ "$DRY_RUN" = "true" ] && echo --dry-run )

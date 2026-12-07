@@ -1,9 +1,27 @@
-name: Android release (signed AAB)
+name: Android release (signed AAB) + Firebase QA
+
+# Push to app/LAA006-dramabite: build the signed AAB + APK, then send the APK to the
+# "DramaBite QA" group in Firebase App Distribution (Firebase emails the 7 testers).
+# When QA is happy, run "Release to Play" (release-to-play.yml) on this run's AAB.
 
 on:
   push:
     branches: ["app/**"]
   workflow_dispatch:
+    inputs:
+      notes:
+        description: "Release notes for testers (default: version + commit message)"
+        required: false
+
+permissions:
+  contents: read
+  id-token: write   # keyless Google sign-in (Workload Identity Federation)
+
+env:
+  GCP_WIF_PROVIDER: projects/461840726368/locations/global/workloadIdentityPools/github/providers/dramabite-repo
+  GCP_SERVICE_ACCOUNT: github-release@dramabite-4a73d.iam.gserviceaccount.com
+  FIREBASE_APP_ID: "1:461840726368:android:943fe1febf0e406c150605"
+  FIREBASE_GROUPS: dramabite-qa
 
 jobs:
   release:
@@ -27,6 +45,7 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
 
       - name: Build signed release bundle
+        id: build
         env:
           GPR_USER: ${{ secrets.GPR_USER }}
           GPR_TOKEN: ${{ secrets.GPR_TOKEN }}
@@ -49,6 +68,10 @@ jobs:
           chmod +x gradlew
           ./gradlew bundleRelease assembleRelease --stacktrace
           rm -f local.properties
+          vn=$(grep -m1 'versionName' app/build.gradle | grep -o '"[^"]*"' | tr -d '"')
+          vc=$(grep -m1 'versionCode' app/build.gradle | grep -o '[0-9]\+')
+          echo "version=$vn ($vc)" >> "$GITHUB_OUTPUT"
+          echo "built=true" >> "$GITHUB_OUTPUT"
 
       - uses: actions/upload-artifact@v4
         with:
@@ -63,3 +86,25 @@ jobs:
           name: release-apk
           path: app/build/outputs/apk/release/*.apk
           if-no-files-found: ignore
+
+      - name: Google sign-in (keyless)
+        if: steps.build.outputs.built == 'true' && contains(github.ref_name, 'LAA006')
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ env.GCP_WIF_PROVIDER }}
+          service_account: ${{ env.GCP_SERVICE_ACCOUNT }}
+
+      - name: Send to testers (Firebase App Distribution)
+        if: steps.build.outputs.built == 'true' && contains(github.ref_name, 'LAA006')
+        env:
+          NOTES_INPUT: ${{ github.event.inputs.notes }}
+          COMMIT_MSG: ${{ github.event.head_commit.message }}
+          VERSION: ${{ steps.build.outputs.version }}
+        run: |
+          apk=$(ls app/build/outputs/apk/release/*.apk | head -1)
+          notes="${NOTES_INPUT:-$COMMIT_MSG}"
+          printf 'DramaBite %s\n\n%s\n\nIf everything looks fine, reply to Adesh so it can go to the Play Store.\n' "$VERSION" "$notes" > notes.txt
+          npx -y firebase-tools@latest appdistribution:distribute "$apk" \
+            --app "$FIREBASE_APP_ID" --groups "$FIREBASE_GROUPS" --release-notes-file notes.txt
+          echo "### Sent $VERSION to Firebase group $FIREBASE_GROUPS" >> "$GITHUB_STEP_SUMMARY"
+          echo "When QA approves: Actions → Release to Play → Run workflow (run id ${{ github.run_id }})." >> "$GITHUB_STEP_SUMMARY"
