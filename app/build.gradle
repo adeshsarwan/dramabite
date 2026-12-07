@@ -20,8 +20,8 @@ android {
         applicationId "com.dramabite.thebes.app"
         minSdk 24
         targetSdk 36
-        versionCode 5
-        versionName "1.0.4"
+        versionCode 6
+        versionName "1.1.0"
 
         buildConfigField "String", "ADJUST_TOKEN", "\"2fzc7iaq660w\""
         buildConfigField "String", "FACEBOOK_APP_ID", "\"2467242803739932\""
@@ -107,8 +107,8 @@ dependencies {
     implementation 'com.facebook.shimmer:shimmer:0.5.0'
     implementation 'com.google.android.gms:play-services-ads:23.0.0'
     // FirstOpen Tutorial SDK + Ads (ads is runtime-only transitive — need compile for AdSdk.init)
-    implementation 'com.tutorial:tutorial:1.1.0-alpha09'
-    implementation 'com.arrows.ads:ads:1.1.0-alpha04'
+    implementation 'com.tutorial:tutorial:1.1.0-alpha25'
+    implementation 'com.arrows.ads:ads:1.2.0-alpha04'
     implementation("com.stripe:stripe-android:22.8.1")
     implementation("com.stripe:financial-connections:22.8.1")
     implementation 'com.github.kittinunf.fuel:fuel:2.3.1'

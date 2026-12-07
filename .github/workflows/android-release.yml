@@ -1,0 +1,65 @@
+name: Android release (signed AAB)
+
+on:
+  push:
+    branches: ["app/**"]
+  workflow_dispatch:
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Pick signing secrets for this app
+        id: app
+        run: |
+          key=$(echo "${GITHUB_REF_NAME}" | grep -o 'AAP[0-9]*' || true)
+          echo "key=$key" >> "$GITHUB_OUTPUT"
+          echo "App key: ${key:-none}"
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Build signed release bundle
+        env:
+          GPR_USER: ${{ secrets.GPR_USER }}
+          GPR_TOKEN: ${{ secrets.GPR_TOKEN }}
+          JKS_B64: ${{ secrets[format('RELEASE_JKS_{0}', steps.app.outputs.key)] }}
+          KS_PROPS: ${{ secrets[format('RELEASE_PROPS_{0}', steps.app.outputs.key)] }}
+        run: |
+          printf 'gpr.user=%s\ngpr.token=%s\n' "$GPR_USER" "$GPR_TOKEN" > local.properties
+          if [ -n "$JKS_B64" ] && [ -n "$KS_PROPS" ]; then
+            printf '%s\n' "$KS_PROPS" > keystore.properties
+            store=$(grep '^storeFile=' keystore.properties | cut -d= -f2-)
+            mkdir -p "$(dirname "$store")"
+            echo "$JKS_B64" | base64 -d > "$store"
+          elif [ -f keystore.properties ]; then
+            # DramaBite (LAA006): keystore.properties + jks are in the repo on this branch.
+            echo "Using keystore.properties from the repository"
+          else
+            echo "::warning::No RELEASE_JKS_${{ steps.app.outputs.key }} / RELEASE_PROPS_${{ steps.app.outputs.key }} secrets; skipping signed build."
+            exit 0
+          fi
+          chmod +x gradlew
+          ./gradlew bundleRelease assembleRelease --stacktrace
+          rm -f local.properties
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-aab
+          path: app/build/outputs/bundle/release/*.aab
+          if-no-files-found: ignore
+
+      # Upload-key-signed APK for Firebase App Distribution / sideload testing
+      # (Play-signed universal APKs carry Play's installer check and refuse to run when sideloaded).
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-apk
+          path: app/build/outputs/apk/release/*.apk
+          if-no-files-found: ignore

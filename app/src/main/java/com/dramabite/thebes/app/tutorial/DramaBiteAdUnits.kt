@@ -22,9 +22,17 @@ object DramaBiteAdUnits {
     const val AD_303_ONB3_N_NATIVE_FULL = "ca-app-pub-2256714742649688/3097262543"
     const val AD_304_ONB4_N_NATIVE = "ca-app-pub-2256714742649688/5312362340"
     const val AD_305_ONB_N_INTER = "ca-app-pub-2256714742649688/8197993097"
+    // Ads script v1.1.0 (tutorial SDK 1.1.0-alpha21+): end card 2, Age, Gender
+    const val AD_305_ONB_N_NATIVE = "ca-app-pub-2256714742649688/4342723509"
+    const val AD_306_ONB_N_NATIVE = "ca-app-pub-2256714742649688/4424107840" // Age verify
+    const val AD_307_ONB_N_NATIVE = "ca-app-pub-2256714742649688/3111026176" // Gender select
     // Welcome Back
     const val AD_401_WCB_O_NATIVE = "ca-app-pub-2256714742649688/8158017530"
     const val AD_401_WCB_O_INTER = "ca-app-pub-2256714742649688/6844935864"
+    // Uninstall flow (launcher shortcut, tutorial SDK 1.1.0-alpha24+): Sorry / Reason / Thank you
+    const val AD_401_UNINSTALL_MAIN_O_NATIVE = "ca-app-pub-2256714742649688/3029641833"
+    const val AD_401_UNINSTALL_RS_O_NATIVE = "ca-app-pub-2256714742649688/4390824968"
+    const val AD_401_UNINSTALL_TY_O_NATIVE = "ca-app-pub-2256714742649688/5545617829"
     // Home collapsible (host Home screen — not TutorialSdk ads DSL)
     const val AD_401_HOME_A_NATIVE_COL = "ca-app-pub-2256714742649688/5571829750"
 }

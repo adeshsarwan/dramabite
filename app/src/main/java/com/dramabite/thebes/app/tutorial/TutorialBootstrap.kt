@@ -63,8 +63,15 @@ object TutorialBootstrap {
                 ad303Onb3NNativeFull = DramaBiteAdUnits.AD_303_ONB3_N_NATIVE_FULL
                 ad304Onb4NNative = DramaBiteAdUnits.AD_304_ONB4_N_NATIVE
                 ad305OnbNInter = DramaBiteAdUnits.AD_305_ONB_N_INTER
+                ad305OnbNNative = DramaBiteAdUnits.AD_305_ONB_N_NATIVE // end card 2 after the 305 inter
+                ad306OnbNNative = DramaBiteAdUnits.AD_306_ONB_N_NATIVE // Age screen
+                ad307OnbNNative = DramaBiteAdUnits.AD_307_ONB_N_NATIVE // Gender screen
                 ad401WcbONative = DramaBiteAdUnits.AD_401_WCB_O_NATIVE
                 ad401WcbOInter = DramaBiteAdUnits.AD_401_WCB_O_INTER
+                // Uninstall flow (launcher shortcut "Uninstall"; RC enable_uninstall_flow turns it off)
+                ad401UninstallMainONative = DramaBiteAdUnits.AD_401_UNINSTALL_MAIN_O_NATIVE
+                ad401UninstallRsONative = DramaBiteAdUnits.AD_401_UNINSTALL_RS_O_NATIVE
+                ad401UninstallTyONative = DramaBiteAdUnits.AD_401_UNINSTALL_TY_O_NATIVE
             }
 
             theme {
@@ -93,6 +100,46 @@ object TutorialBootstrap {
                 languageRowBackground = hex("#241C3D")
                 pageIndicatorActive = brand
                 pageIndicatorInactive = Color.White
+
+                // New SDK 1.1.0 screens, same dark navy look as the rest of the flow.
+                language {
+                    translatingDialog {
+                        background = hex("#241C3D")
+                        title = Color.White
+                        subtitle = hex("#C9C2D6")
+                        indicator = brand
+                    }
+                }
+                onboarding {
+                    cardText = Color.White
+                    loadingPopup {
+                        background = hex("#241C3D")
+                        title = Color.White
+                        indicator = brand
+                    }
+                }
+                // Age / Gender screens
+                profile {
+                    background = hex("#10083A")
+                    text = Color.White
+                    textSecondary = hex("#C9C2D6")
+                    optionBackground = hex("#241C3D")
+                    optionBorder = hex("#3A3154")
+                    optionSelectedBackground = brand
+                    optionSelectedText = Color.White
+                }
+                // Uninstall flow: Sorry / Reason / Thank you
+                uninstall {
+                    background = hex("#10083A")
+                    text = Color.White
+                    textSecondary = hex("#C9C2D6")
+                    issueBackground = hex("#241C3D")
+                    issueAction = brand
+                    issueActionText = Color.White
+                    button = brand
+                    buttonText = Color.White
+                    outline = hex("#3A3154")
+                }
             }
 
             screens {
