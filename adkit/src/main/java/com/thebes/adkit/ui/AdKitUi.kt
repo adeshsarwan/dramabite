@@ -3,6 +3,7 @@ package com.thebes.adkit.ui
 import android.app.Activity
 import android.content.Context
 import android.content.ContextWrapper
+import android.view.ViewGroup
 import android.widget.FrameLayout
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -98,6 +99,11 @@ fun NativeAdSlot(adKey: String, modifier: Modifier = Modifier, onResult: (Boolea
                 modifier = if (style == NativeStyle.FULL) Modifier.fillMaxSize() else Modifier.fillMaxWidth(),
                 factory = { ctx ->
                     FrameLayout(ctx).also { frame ->
+                        // Never let the ad (CTA, video WebView) hold focus: when a pager or lazy list
+                        // drops this view mid-layout, Android would move that focus into Compose and
+                        // crash ("LayoutNode should be attached to an owner").
+                        frame.isFocusable = false
+                        frame.descendantFocusability = ViewGroup.FOCUS_BLOCK_DESCENDANTS
                         AdKit.showNative(activity, adKey, frame) { ok ->
                             state = if (ok) 1 else 2
                             onResult(ok)

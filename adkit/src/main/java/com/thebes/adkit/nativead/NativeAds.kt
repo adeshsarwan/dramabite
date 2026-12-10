@@ -170,6 +170,8 @@ internal class NativeAds {
         val view = NativeRenderer.inflate(activity, style)
         NativeRenderer.bind(view, ad, AdKit.config.theme)
         destroyIn(container)
+        // Same guard for host containers (XML / RecyclerView): an ad must never hold focus.
+        container.descendantFocusability = ViewGroup.FOCUS_BLOCK_DESCENDANTS
         container.removeAllViews()
         container.addView(view, ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
             if (style == NativeStyle.FULL) ViewGroup.LayoutParams.MATCH_PARENT else ViewGroup.LayoutParams.WRAP_CONTENT))
